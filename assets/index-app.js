@@ -10509,12 +10509,19 @@ Error generating stack: ` + e.message + `
 
 var AG_PHONE_SUFFIX = `@phone.aegis`;
 
+function agNormalizePhone(e) {
+    let t = String(e || ``).replace(/\D/g, ``);
+    return t.startsWith(`84`) && t.length === 11 ? `0` + t.slice(2) : t
+}
+
+function agIsValidPhone(e) {
+    return /^0[35789]\d{8}$/.test(agNormalizePhone(e))
+}
+
 function agToIdentity(e) {
     let t = String(e || ``).trim();
     if (t.includes(`@`)) return t;
-    let n = t.replace(/[^0-9]/g, ``);
-    if (n.startsWith(`84`) && n.length === 11) n = `0` + n.slice(2);
-    return n + AG_PHONE_SUFFIX
+    return agNormalizePhone(t) + AG_PHONE_SUFFIX
 }
 
 function agPhoneOf(e) {
@@ -12113,10 +12120,25 @@ function Sr() {
         reloadProfile: n
     } = D(), [r, i] = l.useState(!1), [a, o] = l.useState(`checking`), [s, c] = l.useState(``);
     l.useEffect(() => {
+        if (e) {
+            if (!t) return;
+            let r = !1;
+            return y(`transactions`, {
+                filter: `user="${e.id}" && kind="bonus"`,
+                perPage: 1,
+                fields: `id`
+            }).then(e => {
+                !r && e.items.length === 0 && i(!0)
+            }).catch(() => {
+                !r && i(!0)
+            }), () => {
+                r = !0
+            }
+        }
         if (localStorage.getItem(xr)) return;
-        let e = window.setTimeout(() => i(!0), 900);
-        return () => window.clearTimeout(e)
-    }, []), l.useEffect(() => {
+        let t = window.setTimeout(() => i(!0), 900);
+        return () => window.clearTimeout(t)
+    }, [e, t]), l.useEffect(() => {
         if (!r || !e) return;
         let t = !0;
         return o(`checking`), y(`transactions`, {
@@ -14521,6 +14543,7 @@ function xi() {
                 onSubmit: async function(e) {
                     e.preventDefault(), _(!0), y(``);
                     try {
+                        if (!agIsValidPhone(s)) throw Error(`Số điện thoại không hợp lệ. Hãy nhập số di động Việt Nam gồm 10 số, bắt đầu bằng 03, 05, 07, 08 hoặc 09.`);
                         a === `login` ? await n(s.trim(), u) : await r(s.trim(), u, f.trim() || s.trim(), m)
                     } catch (e) {
                         y(e instanceof Error ? e.message : `Không đăng nhập được, vui lòng kiểm tra lại.`)
@@ -14564,12 +14587,12 @@ function xi() {
                         id: `acc-email`,
                         type: `tel`,
                         inputMode: `numeric`,
-                        maxLength: 12,
+                        maxLength: 11,
                         required: !0,
                         className: `field`,
                         value: s,
-                        onChange: e => c(e.target.value.replace(/[^0-9+]/g, ``)),
-                        placeholder: `0912 345 678`
+                        onChange: e => c(e.target.value.replace(/\D/g, ``)),
+                        placeholder: `0912 345 678 hoặc 84912 345 678`
                     })]
                 }), w.jsxs(`div`, {
                     children: [w.jsx(`label`, {
@@ -15329,7 +15352,7 @@ function agAdminPage() {
                         children: S(e.amount)
                     }), w.jsxs(`p`, {
                         className: `fs-small text-ink-muted`,
-                        children: [tab === `withdrawals` ? [e.bankName, ` · `, e.accountNumber, ` · `, e.accountHolder].filter(Boolean).join(` · `) : e.orderCode || e.transferContent || e.id, ` · `, C(e.created)]
+                        children: [tab === `withdrawals` ? [e.bankName, ` · `, e.accountNumber, ` · `, e.accountHolder].filter(Boolean).join(` · `) : tab === `deposits` ? [e.orderCode || e.transferContent || e.id, AEGIS_BANK_OF(e.orderCode || e.transferContent || ``).name, `STK nhận: ` + AEGIS_BANK_OF(e.orderCode || e.transferContent || ``).accountNumber, `Chủ TK: ` + AEGIS_BANK_OF(e.orderCode || e.transferContent || ``).accountHolder].join(` · `) : e.orderCode || e.transferContent || e.id, ` · `, C(e.created)]
                     }), w.jsx(`p`, {
                         className: `fs-small text-ink-faint break-all`,
                         children: `user: ` + uidOf(e)

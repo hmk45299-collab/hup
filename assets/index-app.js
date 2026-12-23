@@ -10571,23 +10571,15 @@ async function agAdminFetch(e, t = {}, n = agAdminToken()) {
 }
 
 async function agAdminLogin(e, t) {
-    for (let n of [`_superusers`, `admins`]) try {
-        let r = await fetch(d + `/collections/${n}/auth-with-password`, {
-            method: `POST`,
-            headers: {
-                "Content-Type": `application/json`
-            },
-            body: JSON.stringify({
-                identity: e,
-                password: t
-            })
-        });
-        if (r.ok) {
-            let i = g(await r.text());
-            if (i && i.token) return i.token
+    let n = await agAdminFetch(`/admins/auth-with-password`, {
+        method: `POST`,
+        body: {
+            identity: e,
+            password: t
         }
-    } catch {}
-    throw Error(`Sai tài khoản hoặc mật khẩu quản trị.`)
+    }, ``);
+    if (n && n.token) return n.token;
+    throw Error(`API không trả về token đăng nhập quản trị.`)
 }
 
 function m() {

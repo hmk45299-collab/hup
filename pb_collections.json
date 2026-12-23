@@ -1,0 +1,149 @@
+[
+  {
+    "name": "profiles",
+    "type": "base",
+    "listRule": "@request.auth.id != ''",
+    "viewRule": "@request.auth.id != ''",
+    "createRule": "@request.auth.id != ''",
+    "updateRule": "@request.auth.id = user",
+    "deleteRule": null,
+    "fields": [
+      { "name": "user", "type": "relation", "required": true, "collectionId": "_pb_users_auth_", "maxSelect": 1 },
+      { "name": "balance", "type": "number" },
+      { "name": "totalInvested", "type": "number" },
+      { "name": "totalWithdrawn", "type": "number" },
+      { "name": "displayName", "type": "text", "max": 200 },
+      { "name": "inviteCode", "type": "text", "max": 40 },
+      { "name": "referredBy", "type": "text", "max": 40 },
+      { "name": "created", "type": "autodate", "onCreate": true, "onUpdate": false },
+      { "name": "updated", "type": "autodate", "onCreate": true, "onUpdate": true }
+    ]
+  },
+  {
+    "name": "purchases",
+    "type": "base",
+    "listRule": "@request.auth.id != ''",
+    "viewRule": "@request.auth.id != ''",
+    "createRule": "@request.auth.id != ''",
+    "updateRule": "@request.auth.id = user",
+    "deleteRule": null,
+    "fields": [
+      { "name": "user", "type": "relation", "required": true, "collectionId": "_pb_users_auth_", "maxSelect": 1 },
+      { "name": "planId", "type": "text", "max": 60 },
+      { "name": "planName", "type": "text", "max": 200 },
+      { "name": "amount", "type": "number" },
+      { "name": "dailyPercent", "type": "number" },
+      { "name": "days", "type": "number" },
+      { "name": "expectedProfit", "type": "number" },
+      { "name": "status", "type": "text", "max": 30 },
+      { "name": "created", "type": "autodate", "onCreate": true, "onUpdate": false },
+      { "name": "updated", "type": "autodate", "onCreate": true, "onUpdate": true }
+    ]
+  },
+  {
+    "name": "transactions",
+    "type": "base",
+    "listRule": "@request.auth.id != ''",
+    "viewRule": "@request.auth.id != ''",
+    "createRule": "@request.auth.id != ''",
+    "updateRule": "@request.auth.id = user",
+    "deleteRule": null,
+    "fields": [
+      { "name": "user", "type": "relation", "required": true, "collectionId": "_pb_users_auth_", "maxSelect": 1 },
+      { "name": "kind", "type": "text", "max": 40 },
+      { "name": "amount", "type": "number" },
+      { "name": "note", "type": "text", "max": 400 },
+      { "name": "created", "type": "autodate", "onCreate": true, "onUpdate": false },
+      { "name": "updated", "type": "autodate", "onCreate": true, "onUpdate": true }
+    ]
+  },
+  {
+    "name": "deposits",
+    "type": "base",
+    "listRule": "@request.auth.id != ''",
+    "viewRule": "@request.auth.id != ''",
+    "createRule": "@request.auth.id != ''",
+    "updateRule": "@request.auth.id = user",
+    "deleteRule": null,
+    "fields": [
+      { "name": "user", "type": "relation", "required": true, "collectionId": "_pb_users_auth_", "maxSelect": 1 },
+      { "name": "orderCode", "type": "text", "max": 60 },
+      { "name": "amount", "type": "number" },
+      { "name": "transferContent", "type": "text", "max": 120 },
+      { "name": "status", "type": "text", "max": 30 },
+      { "name": "expiresAt", "type": "text", "max": 60 },
+      { "name": "creditedAt", "type": "text", "max": 60 },
+      { "name": "created", "type": "autodate", "onCreate": true, "onUpdate": false },
+      { "name": "updated", "type": "autodate", "onCreate": true, "onUpdate": true }
+    ]
+  },
+  {
+    "name": "withdrawals",
+    "type": "base",
+    "listRule": "@request.auth.id != ''",
+    "viewRule": "@request.auth.id != ''",
+    "createRule": "@request.auth.id != ''",
+    "updateRule": "@request.auth.id = user",
+    "deleteRule": null,
+    "fields": [
+      { "name": "user", "type": "relation", "required": true, "collectionId": "_pb_users_auth_", "maxSelect": 1 },
+      { "name": "amount", "type": "number" },
+      { "name": "bankName", "type": "text", "max": 120 },
+      { "name": "accountNumber", "type": "text", "max": 60 },
+      { "name": "accountHolder", "type": "text", "max": 120 },
+      { "name": "status", "type": "text", "max": 30 },
+      { "name": "created", "type": "autodate", "onCreate": true, "onUpdate": false },
+      { "name": "updated", "type": "autodate", "onCreate": true, "onUpdate": true }
+    ]
+  },
+  {
+    "name": "bank_accounts",
+    "type": "base",
+    "listRule": "@request.auth.id != ''",
+    "viewRule": "@request.auth.id != ''",
+    "createRule": "@request.auth.id != ''",
+    "updateRule": "@request.auth.id = user",
+    "deleteRule": null,
+    "fields": [
+      { "name": "user", "type": "relation", "required": true, "collectionId": "_pb_users_auth_", "maxSelect": 1 },
+      { "name": "bankName", "type": "text", "max": 120 },
+      { "name": "accountNumber", "type": "text", "max": 60 },
+      { "name": "accountHolder", "type": "text", "max": 120 },
+      { "name": "created", "type": "autodate", "onCreate": true, "onUpdate": false },
+      { "name": "updated", "type": "autodate", "onCreate": true, "onUpdate": true }
+    ]
+  },
+  {
+    "name": "referrals",
+    "type": "base",
+    "listRule": "@request.auth.id != ''",
+    "viewRule": "@request.auth.id != ''",
+    "createRule": "@request.auth.id != ''",
+    "updateRule": null,
+    "deleteRule": null,
+    "fields": [
+      { "name": "referrer", "type": "text", "max": 40 },
+      { "name": "member", "type": "text", "max": 60 },
+      { "name": "memberName", "type": "text", "max": 200 },
+      { "name": "level", "type": "number" },
+      { "name": "created", "type": "autodate", "onCreate": true, "onUpdate": false },
+      { "name": "updated", "type": "autodate", "onCreate": true, "onUpdate": true }
+    ]
+  },
+  {
+    "name": "checkins",
+    "type": "base",
+    "listRule": "@request.auth.id != ''",
+    "viewRule": "@request.auth.id != ''",
+    "createRule": "@request.auth.id != ''",
+    "updateRule": "@request.auth.id = user",
+    "deleteRule": null,
+    "fields": [
+      { "name": "user", "type": "relation", "required": true, "collectionId": "_pb_users_auth_", "maxSelect": 1 },
+      { "name": "date", "type": "text", "max": 20 },
+      { "name": "amount", "type": "number" },
+      { "name": "created", "type": "autodate", "onCreate": true, "onUpdate": false },
+      { "name": "updated", "type": "autodate", "onCreate": true, "onUpdate": true }
+    ]
+  }
+]

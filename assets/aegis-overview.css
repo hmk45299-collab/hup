@@ -1,0 +1,229 @@
+/* =========================================================
+   AEGIS DEFENSE — Bảng tổng quan gói đầu tư
+   Editorial paper / ink-green / brass, hairline rules.
+   ========================================================= */
+
+.aov {
+  margin: 28px 0 4px;
+  font-family: 'Newsreader', Georgia, 'Times New Roman', serif;
+  color: var(--text-main, #141811);
+}
+
+/* ---- heading ---- */
+.aov-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border-strong, #a89e84);
+  position: relative;
+}
+.aov-head::after {
+  content: "";
+  position: absolute;
+  left: 0; bottom: -1px;
+  width: 64px; height: 2px;
+  background: var(--accent, #9a782f);
+}
+.aov-eyebrow {
+  font-family: 'IBM Plex Mono', ui-monospace, monospace;
+  font-size: 10.5px;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: var(--accent, #9a782f);
+  margin: 0 0 6px;
+}
+.aov-title {
+  font-size: clamp(21px, 4.6vw, 30px);
+  line-height: 1.2;
+  font-weight: 600;
+  letter-spacing: -.01em;
+  margin: 0;
+  color: var(--primary, #213a26);
+}
+.aov-sub {
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--text-muted, #4b5247);
+  margin: 7px 0 0;
+  max-width: 46ch;
+}
+.aov-mark {
+  flex: none;
+  font-family: 'IBM Plex Mono', ui-monospace, monospace;
+  font-size: 10px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--text-faint, #7a7b6c);
+  border: 1px solid var(--border-subtle, #d3ccb8);
+  border-radius: 2px;
+  padding: 5px 8px;
+  white-space: nowrap;
+  background: rgba(255, 255, 255, .45);
+}
+
+/* ---- table shell ---- */
+.aov-shell {
+  margin-top: 14px;
+  background: var(--card, #faf7ee);
+  border: 1px solid var(--border-subtle, #d3ccb8);
+  border-radius: 4px;
+  padding: 4px 14px 6px;
+  overflow: hidden;
+}
+
+.aov table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.aov thead th {
+  font-family: 'IBM Plex Mono', ui-monospace, monospace;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+  text-align: left;
+  color: var(--text-faint, #7a7b6c);
+  padding: 12px 8px 10px;
+  border-bottom: 1px solid var(--border-subtle, #d3ccb8);
+  white-space: nowrap;
+}
+.aov thead th:first-child { padding-left: 2px; width: 34%; }
+.aov thead th.r, .aov tbody td.r { text-align: right; }
+
+.aov tbody td {
+  padding: 13px 8px;
+  border-bottom: 1px dashed #e0d9c6;
+  vertical-align: middle;
+  font-size: 14px;
+}
+.aov tbody tr:last-child td { border-bottom: 0; }
+
+/* plan name cell */
+.aov .pname {
+  padding-left: 2px;
+}
+.aov .pname button {
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  font: inherit;
+  color: inherit;
+}
+.aov .pname .nm {
+  display: block;
+  font-weight: 600;
+  font-size: 15.5px;
+  line-height: 1.25;
+  color: var(--primary, #213a26);
+  letter-spacing: -.005em;
+}
+.aov .pname .nm:hover { color: var(--accent, #9a782f); }
+.aov .pname .tg {
+  display: inline-block;
+  margin-top: 5px;
+  font-family: 'IBM Plex Mono', ui-monospace, monospace;
+  font-size: 9px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--accent, #9a782f);
+  border: 1px solid rgba(154, 120, 47, .38);
+  border-radius: 2px;
+  padding: 2px 5px;
+  background: rgba(154, 120, 47, .07);
+}
+
+/* numbers */
+.aov .num {
+  font-family: 'IBM Plex Mono', ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+  font-size: 13px;
+  letter-spacing: -.01em;
+  color: var(--text-main, #141811);
+  white-space: nowrap;
+}
+.aov .num.dim { color: var(--text-muted, #4b5247); }
+.aov .num.gold { color: #7d6226; font-weight: 500; }
+
+/* highlighted VIP row */
+.aov tbody tr.is-vip td {
+  background: linear-gradient(90deg, rgba(154, 120, 47, .09), rgba(154, 120, 47, .02));
+}
+.aov tbody tr.is-vip td:first-child { box-shadow: inset 2px 0 0 var(--accent, #9a782f); }
+
+/* mobile labels hidden on desktop */
+.aov td .dl { display: none; }
+
+.aov-foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  justify-content: space-between;
+  padding: 11px 2px 6px;
+  border-top: 1px solid var(--border-subtle, #d3ccb8);
+  margin-top: 2px;
+  font-family: 'IBM Plex Mono', ui-monospace, monospace;
+  font-size: 9.5px;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--text-faint, #7a7b6c);
+  line-height: 1.5;
+}
+
+/* ---- mobile: rows become blocks ---- */
+@media (max-width: 640px) {
+  .aov { margin-top: 22px; }
+  .aov-head { align-items: flex-start; flex-direction: column; gap: 10px; }
+  .aov-mark { align-self: flex-start; }
+  .aov-shell { padding: 2px 12px 8px; }
+
+  .aov thead { display: none; }
+  .aov table, .aov tbody, .aov tr, .aov td { display: block; width: 100%; }
+
+  .aov tbody tr {
+    border-bottom: 1px solid var(--border-subtle, #d3ccb8);
+    padding: 12px 0 10px;
+    position: relative;
+  }
+  .aov tbody tr:last-child { border-bottom: 0; }
+
+  .aov tbody td {
+    border: 0;
+    padding: 0;
+    text-align: left !important;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    padding-block: 4px;
+  }
+  .aov tbody td.pname { display: block; padding: 0 0 8px; }
+  .aov tbody tr.is-vip td:first-child { box-shadow: none; padding-left: 9px; }
+  .aov tbody tr.is-vip { box-shadow: inset 2px 0 0 var(--accent, #9a782f); }
+
+  .aov td .dl {
+    display: block;
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 9px;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--text-faint, #7a7b6c);
+    flex: none;
+  }
+  .aov td .dv { text-align: right; }
+  .aov .num { font-size: 13.5px; }
+  .aov tbody tr.is-vip td { background: none; }
+  .aov tbody tr.is-vip { background: rgba(154, 120, 47, .07); border-radius: 2px; padding-inline: 0; }
+  .aov-foot { font-size: 9px; letter-spacing: .04em; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}

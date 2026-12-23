@@ -1,0 +1,16 @@
+AEGIS DEFENSE - ban build tinh (static) de deploy Vercel
+=======================================================
+
+1) Cach nhanh: keo tha ca thu muc nay vao Vercel (Add New Project -> Upload)
+   hoac: vercel deploy --prod  (chay trong thu muc nay)
+2) File quan trong:
+   - index.html      : trang chinh (da dung duong dan tuong doi, khong con link ngoai)
+   - config.js       : dia chi API backend. Mac dinh "/api"
+   - vercel.json     : rewrite /api -> backend hien tai + SPA fallback
+   - assets/         : JS/CSS/fonts
+   - generated/      : hinh anh
+3) Neu backend PocketBase cua ban o ten mien khac: mo vercel.json, sua dong
+   "destination": "https://.../api/:path*" thanh https://PB-CUA-BAN/api/:path*
+   (hoac sua config.js thanh window.__AEGIS_API_BASE__ = "https://PB-CUA-BAN")
+4) Sau khi deploy: mo https://ten-mien/#/admin de vao trang quan tri
+   (dang nhap bang tai khoan admin PocketBase).

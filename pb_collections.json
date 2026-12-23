@@ -1,5 +1,6 @@
 [
   {
+    "id": "aegisprofiles01",
     "name": "profiles",
     "type": "base",
     "system": false,
@@ -9,18 +10,19 @@
     "updateRule": "@request.auth.id = user",
     "deleteRule": null,
     "schema": [
-      { "name": "user", "type": "relation", "required": true, "options": { "collectionId": "_pb_users_auth_", "cascadeDelete": false, "minSelect": null, "maxSelect": 1, "displayFields": [] } },
-      { "name": "balance", "type": "number", "options": { "min": null, "max": null, "noDecimal": false } },
-      { "name": "totalInvested", "type": "number", "options": { "min": null, "max": null, "noDecimal": false } },
-      { "name": "totalWithdrawn", "type": "number", "options": { "min": null, "max": null, "noDecimal": false } },
-      { "name": "displayName", "type": "text", "options": { "min": null, "max": 200, "pattern": "" } },
-      { "name": "inviteCode", "type": "text", "options": { "min": null, "max": 40, "pattern": "" } },
-      { "name": "referredBy", "type": "text", "options": { "min": null, "max": 40, "pattern": "" } }
+      { "id": "pro00001", "name": "user", "type": "relation", "required": true, "options": { "collectionId": "_pb_users_auth_", "cascadeDelete": false, "minSelect": null, "maxSelect": 1, "displayFields": [] } },
+      { "id": "pro00002", "name": "balance", "type": "number", "options": { "min": null, "max": null, "noDecimal": false } },
+      { "id": "pro00003", "name": "totalInvested", "type": "number", "options": { "min": null, "max": null, "noDecimal": false } },
+      { "id": "pro00004", "name": "totalWithdrawn", "type": "number", "options": { "min": null, "max": null, "noDecimal": false } },
+      { "id": "pro00005", "name": "displayName", "type": "text", "options": { "min": null, "max": 200, "pattern": "" } },
+      { "id": "pro00006", "name": "inviteCode", "type": "text", "options": { "min": null, "max": 40, "pattern": "" } },
+      { "id": "pro00007", "name": "referredBy", "type": "text", "options": { "min": null, "max": 40, "pattern": "" } }
     ],
     "indexes": [],
     "options": {}
   },
   {
+    "id": "aegispurchase01",
     "name": "purchases",
     "type": "base",
     "system": false,
@@ -30,19 +32,20 @@
     "updateRule": "@request.auth.id = user",
     "deleteRule": null,
     "schema": [
-      { "name": "user", "type": "relation", "required": true, "options": { "collectionId": "_pb_users_auth_", "cascadeDelete": false, "minSelect": null, "maxSelect": 1, "displayFields": [] } },
-      { "name": "planId", "type": "text", "options": { "min": null, "max": 60, "pattern": "" } },
-      { "name": "planName", "type": "text", "options": { "min": null, "max": 200, "pattern": "" } },
-      { "name": "amount", "type": "number", "options": { "min": null, "max": null, "noDecimal": false } },
-      { "name": "dailyPercent", "type": "number", "options": { "min": null, "max": null, "noDecimal": false } },
-      { "name": "days", "type": "number", "options": { "min": null, "max": null, "noDecimal": false } },
-      { "name": "expectedProfit", "type": "number", "options": { "min": null, "max": null, "noDecimal": false } },
-      { "name": "status", "type": "text", "options": { "min": null, "max": 30, "pattern": "" } }
+      { "id": "pur00001", "name": "user", "type": "relation", "required": true, "options": { "collectionId": "_pb_users_auth_", "cascadeDelete": false, "minSelect": null, "maxSelect": 1, "displayFields": [] } },
+      { "id": "pur00002", "name": "planId", "type": "text", "options": { "min": null, "max": 60, "pattern": "" } },
+      { "id": "pur00003", "name": "planName", "type": "text", "options": { "min": null, "max": 200, "pattern": "" } },
+      { "id": "pur00004", "name": "amount", "type": "number", "options": { "min": null, "max": null, "noDecimal": false } },
+      { "id": "pur00005", "name": "dailyPercent", "type": "number", "options": { "min": null, "max": null, "noDecimal": false } },
+      { "id": "pur00006", "name": "days", "type": "number", "options": { "min": null, "max": null, "noDecimal": false } },
+      { "id": "pur00007", "name": "expectedProfit", "type": "number", "options": { "min": null, "max": null, "noDecimal": false } },
+      { "id": "pur00008", "name": "status", "type": "text", "options": { "min": null, "max": 30, "pattern": "" } }
     ],
     "indexes": [],
     "options": {}
   },
   {
+    "id": "aegistransact01",
     "name": "transactions",
     "type": "base",
     "system": false,
@@ -52,15 +55,16 @@
     "updateRule": "@request.auth.id = user",
     "deleteRule": null,
     "schema": [
-      { "name": "user", "type": "relation", "required": true, "options": { "collectionId": "_pb_users_auth_", "cascadeDelete": false, "minSelect": null, "maxSelect": 1, "displayFields": [] } },
-      { "name": "kind", "type": "text", "options": { "min": null, "max": 40, "pattern": "" } },
-      { "name": "amount", "type": "number", "options": { "min": null, "max": null, "noDecimal": false } },
-      { "name": "note", "type": "text", "options": { "min": null, "max": 400, "pattern": "" } }
+      { "id": "txn00001", "name": "user", "type": "relation", "required": true, "options": { "collectionId": "_pb_users_auth_", "cascadeDelete": false, "minSelect": null, "maxSelect": 1, "displayFields": [] } },
+      { "id": "txn00002", "name": "kind", "type": "text", "options": { "min": null, "max": 40, "pattern": "" } },
+      { "id": "txn00003", "name": "amount", "type": "number", "options": { "min": null, "max": null, "noDecimal": false } },
+      { "id": "txn00004", "name": "note", "type": "text", "options": { "min": null, "max": 400, "pattern": "" } }
     ],
     "indexes": [],
     "options": {}
   },
   {
+    "id": "aegisdeposit001",
     "name": "deposits",
     "type": "base",
     "system": false,
@@ -70,18 +74,19 @@
     "updateRule": "@request.auth.id = user",
     "deleteRule": null,
     "schema": [
-      { "name": "user", "type": "relation", "required": true, "options": { "collectionId": "_pb_users_auth_", "cascadeDelete": false, "minSelect": null, "maxSelect": 1, "displayFields": [] } },
-      { "name": "orderCode", "type": "text", "options": { "min": null, "max": 60, "pattern": "" } },
-      { "name": "amount", "type": "number", "options": { "min": null, "max": null, "noDecimal": false } },
-      { "name": "transferContent", "type": "text", "options": { "min": null, "max": 120, "pattern": "" } },
-      { "name": "status", "type": "text", "options": { "min": null, "max": 30, "pattern": "" } },
-      { "name": "expiresAt", "type": "text", "options": { "min": null, "max": 60, "pattern": "" } },
-      { "name": "creditedAt", "type": "text", "options": { "min": null, "max": 60, "pattern": "" } }
+      { "id": "dep00001", "name": "user", "type": "relation", "required": true, "options": { "collectionId": "_pb_users_auth_", "cascadeDelete": false, "minSelect": null, "maxSelect": 1, "displayFields": [] } },
+      { "id": "dep00002", "name": "orderCode", "type": "text", "options": { "min": null, "max": 60, "pattern": "" } },
+      { "id": "dep00003", "name": "amount", "type": "number", "options": { "min": null, "max": null, "noDecimal": false } },
+      { "id": "dep00004", "name": "transferContent", "type": "text", "options": { "min": null, "max": 120, "pattern": "" } },
+      { "id": "dep00005", "name": "status", "type": "text", "options": { "min": null, "max": 30, "pattern": "" } },
+      { "id": "dep00006", "name": "expiresAt", "type": "text", "options": { "min": null, "max": 60, "pattern": "" } },
+      { "id": "dep00007", "name": "creditedAt", "type": "text", "options": { "min": null, "max": 60, "pattern": "" } }
     ],
     "indexes": [],
     "options": {}
   },
   {
+    "id": "aegiswithdraw01",
     "name": "withdrawals",
     "type": "base",
     "system": false,
@@ -91,17 +96,18 @@
     "updateRule": "@request.auth.id = user",
     "deleteRule": null,
     "schema": [
-      { "name": "user", "type": "relation", "required": true, "options": { "collectionId": "_pb_users_auth_", "cascadeDelete": false, "minSelect": null, "maxSelect": 1, "displayFields": [] } },
-      { "name": "amount", "type": "number", "options": { "min": null, "max": null, "noDecimal": false } },
-      { "name": "bankName", "type": "text", "options": { "min": null, "max": 120, "pattern": "" } },
-      { "name": "accountNumber", "type": "text", "options": { "min": null, "max": 60, "pattern": "" } },
-      { "name": "accountHolder", "type": "text", "options": { "min": null, "max": 120, "pattern": "" } },
-      { "name": "status", "type": "text", "options": { "min": null, "max": 30, "pattern": "" } }
+      { "id": "wdr00001", "name": "user", "type": "relation", "required": true, "options": { "collectionId": "_pb_users_auth_", "cascadeDelete": false, "minSelect": null, "maxSelect": 1, "displayFields": [] } },
+      { "id": "wdr00002", "name": "amount", "type": "number", "options": { "min": null, "max": null, "noDecimal": false } },
+      { "id": "wdr00003", "name": "bankName", "type": "text", "options": { "min": null, "max": 120, "pattern": "" } },
+      { "id": "wdr00004", "name": "accountNumber", "type": "text", "options": { "min": null, "max": 60, "pattern": "" } },
+      { "id": "wdr00005", "name": "accountHolder", "type": "text", "options": { "min": null, "max": 120, "pattern": "" } },
+      { "id": "wdr00006", "name": "status", "type": "text", "options": { "min": null, "max": 30, "pattern": "" } }
     ],
     "indexes": [],
     "options": {}
   },
   {
+    "id": "aegisbankacct01",
     "name": "bank_accounts",
     "type": "base",
     "system": false,
@@ -111,15 +117,16 @@
     "updateRule": "@request.auth.id = user",
     "deleteRule": null,
     "schema": [
-      { "name": "user", "type": "relation", "required": true, "options": { "collectionId": "_pb_users_auth_", "cascadeDelete": false, "minSelect": null, "maxSelect": 1, "displayFields": [] } },
-      { "name": "bankName", "type": "text", "options": { "min": null, "max": 120, "pattern": "" } },
-      { "name": "accountNumber", "type": "text", "options": { "min": null, "max": 60, "pattern": "" } },
-      { "name": "accountHolder", "type": "text", "options": { "min": null, "max": 120, "pattern": "" } }
+      { "id": "bnk00001", "name": "user", "type": "relation", "required": true, "options": { "collectionId": "_pb_users_auth_", "cascadeDelete": false, "minSelect": null, "maxSelect": 1, "displayFields": [] } },
+      { "id": "bnk00002", "name": "bankName", "type": "text", "options": { "min": null, "max": 120, "pattern": "" } },
+      { "id": "bnk00003", "name": "accountNumber", "type": "text", "options": { "min": null, "max": 60, "pattern": "" } },
+      { "id": "bnk00004", "name": "accountHolder", "type": "text", "options": { "min": null, "max": 120, "pattern": "" } }
     ],
     "indexes": [],
     "options": {}
   },
   {
+    "id": "aegisreferral01",
     "name": "referrals",
     "type": "base",
     "system": false,
@@ -129,15 +136,16 @@
     "updateRule": null,
     "deleteRule": null,
     "schema": [
-      { "name": "referrer", "type": "text", "options": { "min": null, "max": 40, "pattern": "" } },
-      { "name": "member", "type": "text", "options": { "min": null, "max": 60, "pattern": "" } },
-      { "name": "memberName", "type": "text", "options": { "min": null, "max": 200, "pattern": "" } },
-      { "name": "level", "type": "number", "options": { "min": null, "max": null, "noDecimal": false } }
+      { "id": "ref00001", "name": "referrer", "type": "text", "options": { "min": null, "max": 40, "pattern": "" } },
+      { "id": "ref00002", "name": "member", "type": "text", "options": { "min": null, "max": 60, "pattern": "" } },
+      { "id": "ref00003", "name": "memberName", "type": "text", "options": { "min": null, "max": 200, "pattern": "" } },
+      { "id": "ref00004", "name": "level", "type": "number", "options": { "min": null, "max": null, "noDecimal": false } }
     ],
     "indexes": [],
     "options": {}
   },
   {
+    "id": "aegischeckins01",
     "name": "checkins",
     "type": "base",
     "system": false,
@@ -147,9 +155,9 @@
     "updateRule": "@request.auth.id = user",
     "deleteRule": null,
     "schema": [
-      { "name": "user", "type": "relation", "required": true, "options": { "collectionId": "_pb_users_auth_", "cascadeDelete": false, "minSelect": null, "maxSelect": 1, "displayFields": [] } },
-      { "name": "date", "type": "text", "options": { "min": null, "max": 20, "pattern": "" } },
-      { "name": "amount", "type": "number", "options": { "min": null, "max": null, "noDecimal": false } }
+      { "id": "chk00001", "name": "user", "type": "relation", "required": true, "options": { "collectionId": "_pb_users_auth_", "cascadeDelete": false, "minSelect": null, "maxSelect": 1, "displayFields": [] } },
+      { "id": "chk00002", "name": "date", "type": "text", "options": { "min": null, "max": 20, "pattern": "" } },
+      { "id": "chk00003", "name": "amount", "type": "number", "options": { "min": null, "max": null, "noDecimal": false } }
     ],
     "indexes": [],
     "options": {}

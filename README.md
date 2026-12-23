@@ -1,19 +1,20 @@
 # hup
 
-> README chính thức cho repository hup.
+> Repository chứa frontend AEGIS và backend PocketBase deploy trên Fly.io.
 
-## Giới thiệu
+## Cấu trúc
 
-Dự án này đang được khởi tạo. README sẽ được cập nhật khi các tính năng và hướng dẫn sử dụng được thêm vào.
+- `index.html`, `assets/`, `generated/`: frontend static.
+- `Dockerfile`, `fly.toml`: backend PocketBase.
+- `pb_collections.json`: schema PocketBase cần import.
+- `.github/workflows/deploy-fly.yml`: tự deploy backend lên Fly.io.
 
-## Bắt đầu
+## Deploy backend
 
-Thông tin cài đặt và cách chạy dự án sẽ được bổ sung sau.
+Xem hướng dẫn tại [`POCKETBASE.md`](POCKETBASE.md).
 
-## Đóng góp
+Sau khi deploy PocketBase, mở `https://hup.fly.dev/_/` để tạo tài khoản admin.
 
-Mọi đóng góp đều được hoan nghênh. Vui lòng tạo pull request hoặc issue khi có đề xuất.
+## Frontend trên Vercel
 
-## Giấy phép
-
-Thông tin giấy phép sẽ được cập nhật.
+API backend cần trỏ tới `https://hup.fly.dev` trong `config.js` hoặc `vercel.json`.

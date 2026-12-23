@@ -1,0 +1,15 @@
+FROM alpine:3.20
+
+ARG PB_VERSION=0.22.27
+
+RUN apk add --no-cache ca-certificates unzip wget && \
+    mkdir -p /pb/pb_data /pb/pb_public && \
+    wget -q "https://github.com/pocketbase/pocketbase/releases/download/v${PB_VERSION}/pocketbase_${PB_VERSION}_linux_amd64.zip" -O /tmp/pocketbase.zip && \
+    unzip -o /tmp/pocketbase.zip -d /pb && \
+    chmod +x /pb/pocketbase && \
+    rm -f /tmp/pocketbase.zip
+
+WORKDIR /pb
+EXPOSE 8090
+
+CMD ["/pb/pocketbase", "serve", "--http=0.0.0.0:8090", "--dir=/pb/pb_data", "--publicDir=/pb/pb_public"]

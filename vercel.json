@@ -3,7 +3,7 @@
   "rewrites": [
     {
       "source": "/api/:path*",
-      "destination": "https://aegis-dautu-k7m2.web.zaka.live/api/:path*"
+      "destination": "https://hup.fly.dev/api/:path*"
     },
     {
       "source": "/((?!api/|assets/|generated/|_external/|.*\\..*).*)",

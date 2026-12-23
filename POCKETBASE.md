@@ -42,5 +42,5 @@ Tạo tài khoản admin tại trang PocketBase Admin UI.
 Cập nhật `config.js` hoặc `vercel.json` để trỏ API tới:
 
 ```text
-https://hup.fly.dev
+https://hup.fly.dev/api
 ```

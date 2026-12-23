@@ -10495,7 +10495,8 @@ Error generating stack: ` + e.message + `
     })),
     l = n(),
     u = c(),
-    d = (typeof window < `u` && window.__AEGIS_API_BASE__) || `/api`,
+    d = ((typeof window < `u` && window.__AEGIS_API_BASE__) || `/api`).replace(/\/+$/, ``),
+    d = d.endsWith(`/api`) ? d : d + `/api`,
     f = `svd_token`,
     p = class extends Error {
         status;

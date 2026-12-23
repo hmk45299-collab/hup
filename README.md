@@ -17,4 +17,4 @@ Sau khi deploy PocketBase, mở `https://hup.fly.dev/_/` để tạo tài khoả
 
 ## Frontend trên Vercel
 
-API backend cần trỏ tới `https://hup.fly.dev` trong `config.js` hoặc `vercel.json`.
+API backend cần trỏ tới `https://hup.fly.dev/api` trong `config.js` hoặc `/api` thông qua rewrite trong `vercel.json`.

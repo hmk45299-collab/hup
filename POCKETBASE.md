@@ -37,6 +37,13 @@ https://hup.fly.dev/_/
 
 Tạo tài khoản admin tại trang PocketBase Admin UI.
 
+## Import collections
+
+PocketBase `0.22.27` yêu cầu file export dùng khóa `schema` và các loại field cũ.
+Sau khi đăng nhập Admin UI, vào **Settings > Import collections**, tải `pb_collections.json`
+từ repository này lên và giữ tùy chọn xóa collections không có trong file ở trạng thái tắt.
+PocketBase tự thêm các field hệ thống `id`, `created` và `updated`.
+
 ## Kết nối frontend
 
 Cập nhật `config.js` hoặc `vercel.json` để trỏ API tới:

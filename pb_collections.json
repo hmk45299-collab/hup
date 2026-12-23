@@ -2,148 +2,156 @@
   {
     "name": "profiles",
     "type": "base",
+    "system": false,
     "listRule": "@request.auth.id != ''",
     "viewRule": "@request.auth.id != ''",
     "createRule": "@request.auth.id != ''",
     "updateRule": "@request.auth.id = user",
     "deleteRule": null,
-    "fields": [
-      { "name": "user", "type": "relation", "required": true, "collectionId": "_pb_users_auth_", "maxSelect": 1 },
-      { "name": "balance", "type": "number" },
-      { "name": "totalInvested", "type": "number" },
-      { "name": "totalWithdrawn", "type": "number" },
-      { "name": "displayName", "type": "text", "max": 200 },
-      { "name": "inviteCode", "type": "text", "max": 40 },
-      { "name": "referredBy", "type": "text", "max": 40 },
-      { "name": "created", "type": "autodate", "onCreate": true, "onUpdate": false },
-      { "name": "updated", "type": "autodate", "onCreate": true, "onUpdate": true }
-    ]
+    "schema": [
+      { "name": "user", "type": "relation", "required": true, "options": { "collectionId": "_pb_users_auth_", "cascadeDelete": false, "minSelect": null, "maxSelect": 1, "displayFields": [] } },
+      { "name": "balance", "type": "number", "options": { "min": null, "max": null, "noDecimal": false } },
+      { "name": "totalInvested", "type": "number", "options": { "min": null, "max": null, "noDecimal": false } },
+      { "name": "totalWithdrawn", "type": "number", "options": { "min": null, "max": null, "noDecimal": false } },
+      { "name": "displayName", "type": "text", "options": { "min": null, "max": 200, "pattern": "" } },
+      { "name": "inviteCode", "type": "text", "options": { "min": null, "max": 40, "pattern": "" } },
+      { "name": "referredBy", "type": "text", "options": { "min": null, "max": 40, "pattern": "" } }
+    ],
+    "indexes": [],
+    "options": {}
   },
   {
     "name": "purchases",
     "type": "base",
+    "system": false,
     "listRule": "@request.auth.id != ''",
     "viewRule": "@request.auth.id != ''",
     "createRule": "@request.auth.id != ''",
     "updateRule": "@request.auth.id = user",
     "deleteRule": null,
-    "fields": [
-      { "name": "user", "type": "relation", "required": true, "collectionId": "_pb_users_auth_", "maxSelect": 1 },
-      { "name": "planId", "type": "text", "max": 60 },
-      { "name": "planName", "type": "text", "max": 200 },
-      { "name": "amount", "type": "number" },
-      { "name": "dailyPercent", "type": "number" },
-      { "name": "days", "type": "number" },
-      { "name": "expectedProfit", "type": "number" },
-      { "name": "status", "type": "text", "max": 30 },
-      { "name": "created", "type": "autodate", "onCreate": true, "onUpdate": false },
-      { "name": "updated", "type": "autodate", "onCreate": true, "onUpdate": true }
-    ]
+    "schema": [
+      { "name": "user", "type": "relation", "required": true, "options": { "collectionId": "_pb_users_auth_", "cascadeDelete": false, "minSelect": null, "maxSelect": 1, "displayFields": [] } },
+      { "name": "planId", "type": "text", "options": { "min": null, "max": 60, "pattern": "" } },
+      { "name": "planName", "type": "text", "options": { "min": null, "max": 200, "pattern": "" } },
+      { "name": "amount", "type": "number", "options": { "min": null, "max": null, "noDecimal": false } },
+      { "name": "dailyPercent", "type": "number", "options": { "min": null, "max": null, "noDecimal": false } },
+      { "name": "days", "type": "number", "options": { "min": null, "max": null, "noDecimal": false } },
+      { "name": "expectedProfit", "type": "number", "options": { "min": null, "max": null, "noDecimal": false } },
+      { "name": "status", "type": "text", "options": { "min": null, "max": 30, "pattern": "" } }
+    ],
+    "indexes": [],
+    "options": {}
   },
   {
     "name": "transactions",
     "type": "base",
+    "system": false,
     "listRule": "@request.auth.id != ''",
     "viewRule": "@request.auth.id != ''",
     "createRule": "@request.auth.id != ''",
     "updateRule": "@request.auth.id = user",
     "deleteRule": null,
-    "fields": [
-      { "name": "user", "type": "relation", "required": true, "collectionId": "_pb_users_auth_", "maxSelect": 1 },
-      { "name": "kind", "type": "text", "max": 40 },
-      { "name": "amount", "type": "number" },
-      { "name": "note", "type": "text", "max": 400 },
-      { "name": "created", "type": "autodate", "onCreate": true, "onUpdate": false },
-      { "name": "updated", "type": "autodate", "onCreate": true, "onUpdate": true }
-    ]
+    "schema": [
+      { "name": "user", "type": "relation", "required": true, "options": { "collectionId": "_pb_users_auth_", "cascadeDelete": false, "minSelect": null, "maxSelect": 1, "displayFields": [] } },
+      { "name": "kind", "type": "text", "options": { "min": null, "max": 40, "pattern": "" } },
+      { "name": "amount", "type": "number", "options": { "min": null, "max": null, "noDecimal": false } },
+      { "name": "note", "type": "text", "options": { "min": null, "max": 400, "pattern": "" } }
+    ],
+    "indexes": [],
+    "options": {}
   },
   {
     "name": "deposits",
     "type": "base",
+    "system": false,
     "listRule": "@request.auth.id != ''",
     "viewRule": "@request.auth.id != ''",
     "createRule": "@request.auth.id != ''",
     "updateRule": "@request.auth.id = user",
     "deleteRule": null,
-    "fields": [
-      { "name": "user", "type": "relation", "required": true, "collectionId": "_pb_users_auth_", "maxSelect": 1 },
-      { "name": "orderCode", "type": "text", "max": 60 },
-      { "name": "amount", "type": "number" },
-      { "name": "transferContent", "type": "text", "max": 120 },
-      { "name": "status", "type": "text", "max": 30 },
-      { "name": "expiresAt", "type": "text", "max": 60 },
-      { "name": "creditedAt", "type": "text", "max": 60 },
-      { "name": "created", "type": "autodate", "onCreate": true, "onUpdate": false },
-      { "name": "updated", "type": "autodate", "onCreate": true, "onUpdate": true }
-    ]
+    "schema": [
+      { "name": "user", "type": "relation", "required": true, "options": { "collectionId": "_pb_users_auth_", "cascadeDelete": false, "minSelect": null, "maxSelect": 1, "displayFields": [] } },
+      { "name": "orderCode", "type": "text", "options": { "min": null, "max": 60, "pattern": "" } },
+      { "name": "amount", "type": "number", "options": { "min": null, "max": null, "noDecimal": false } },
+      { "name": "transferContent", "type": "text", "options": { "min": null, "max": 120, "pattern": "" } },
+      { "name": "status", "type": "text", "options": { "min": null, "max": 30, "pattern": "" } },
+      { "name": "expiresAt", "type": "text", "options": { "min": null, "max": 60, "pattern": "" } },
+      { "name": "creditedAt", "type": "text", "options": { "min": null, "max": 60, "pattern": "" } }
+    ],
+    "indexes": [],
+    "options": {}
   },
   {
     "name": "withdrawals",
     "type": "base",
+    "system": false,
     "listRule": "@request.auth.id != ''",
     "viewRule": "@request.auth.id != ''",
     "createRule": "@request.auth.id != ''",
     "updateRule": "@request.auth.id = user",
     "deleteRule": null,
-    "fields": [
-      { "name": "user", "type": "relation", "required": true, "collectionId": "_pb_users_auth_", "maxSelect": 1 },
-      { "name": "amount", "type": "number" },
-      { "name": "bankName", "type": "text", "max": 120 },
-      { "name": "accountNumber", "type": "text", "max": 60 },
-      { "name": "accountHolder", "type": "text", "max": 120 },
-      { "name": "status", "type": "text", "max": 30 },
-      { "name": "created", "type": "autodate", "onCreate": true, "onUpdate": false },
-      { "name": "updated", "type": "autodate", "onCreate": true, "onUpdate": true }
-    ]
+    "schema": [
+      { "name": "user", "type": "relation", "required": true, "options": { "collectionId": "_pb_users_auth_", "cascadeDelete": false, "minSelect": null, "maxSelect": 1, "displayFields": [] } },
+      { "name": "amount", "type": "number", "options": { "min": null, "max": null, "noDecimal": false } },
+      { "name": "bankName", "type": "text", "options": { "min": null, "max": 120, "pattern": "" } },
+      { "name": "accountNumber", "type": "text", "options": { "min": null, "max": 60, "pattern": "" } },
+      { "name": "accountHolder", "type": "text", "options": { "min": null, "max": 120, "pattern": "" } },
+      { "name": "status", "type": "text", "options": { "min": null, "max": 30, "pattern": "" } }
+    ],
+    "indexes": [],
+    "options": {}
   },
   {
     "name": "bank_accounts",
     "type": "base",
+    "system": false,
     "listRule": "@request.auth.id != ''",
     "viewRule": "@request.auth.id != ''",
     "createRule": "@request.auth.id != ''",
     "updateRule": "@request.auth.id = user",
     "deleteRule": null,
-    "fields": [
-      { "name": "user", "type": "relation", "required": true, "collectionId": "_pb_users_auth_", "maxSelect": 1 },
-      { "name": "bankName", "type": "text", "max": 120 },
-      { "name": "accountNumber", "type": "text", "max": 60 },
-      { "name": "accountHolder", "type": "text", "max": 120 },
-      { "name": "created", "type": "autodate", "onCreate": true, "onUpdate": false },
-      { "name": "updated", "type": "autodate", "onCreate": true, "onUpdate": true }
-    ]
+    "schema": [
+      { "name": "user", "type": "relation", "required": true, "options": { "collectionId": "_pb_users_auth_", "cascadeDelete": false, "minSelect": null, "maxSelect": 1, "displayFields": [] } },
+      { "name": "bankName", "type": "text", "options": { "min": null, "max": 120, "pattern": "" } },
+      { "name": "accountNumber", "type": "text", "options": { "min": null, "max": 60, "pattern": "" } },
+      { "name": "accountHolder", "type": "text", "options": { "min": null, "max": 120, "pattern": "" } }
+    ],
+    "indexes": [],
+    "options": {}
   },
   {
     "name": "referrals",
     "type": "base",
+    "system": false,
     "listRule": "@request.auth.id != ''",
     "viewRule": "@request.auth.id != ''",
     "createRule": "@request.auth.id != ''",
     "updateRule": null,
     "deleteRule": null,
-    "fields": [
-      { "name": "referrer", "type": "text", "max": 40 },
-      { "name": "member", "type": "text", "max": 60 },
-      { "name": "memberName", "type": "text", "max": 200 },
-      { "name": "level", "type": "number" },
-      { "name": "created", "type": "autodate", "onCreate": true, "onUpdate": false },
-      { "name": "updated", "type": "autodate", "onCreate": true, "onUpdate": true }
-    ]
+    "schema": [
+      { "name": "referrer", "type": "text", "options": { "min": null, "max": 40, "pattern": "" } },
+      { "name": "member", "type": "text", "options": { "min": null, "max": 60, "pattern": "" } },
+      { "name": "memberName", "type": "text", "options": { "min": null, "max": 200, "pattern": "" } },
+      { "name": "level", "type": "number", "options": { "min": null, "max": null, "noDecimal": false } }
+    ],
+    "indexes": [],
+    "options": {}
   },
   {
     "name": "checkins",
     "type": "base",
+    "system": false,
     "listRule": "@request.auth.id != ''",
     "viewRule": "@request.auth.id != ''",
     "createRule": "@request.auth.id != ''",
     "updateRule": "@request.auth.id = user",
     "deleteRule": null,
-    "fields": [
-      { "name": "user", "type": "relation", "required": true, "collectionId": "_pb_users_auth_", "maxSelect": 1 },
-      { "name": "date", "type": "text", "max": 20 },
-      { "name": "amount", "type": "number" },
-      { "name": "created", "type": "autodate", "onCreate": true, "onUpdate": false },
-      { "name": "updated", "type": "autodate", "onCreate": true, "onUpdate": true }
-    ]
+    "schema": [
+      { "name": "user", "type": "relation", "required": true, "options": { "collectionId": "_pb_users_auth_", "cascadeDelete": false, "minSelect": null, "maxSelect": 1, "displayFields": [] } },
+      { "name": "date", "type": "text", "options": { "min": null, "max": 20, "pattern": "" } },
+      { "name": "amount", "type": "number", "options": { "min": null, "max": null, "noDecimal": false } }
+    ],
+    "indexes": [],
+    "options": {}
   }
 ]

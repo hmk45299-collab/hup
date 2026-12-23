@@ -10,6 +10,6 @@ RUN apk add --no-cache ca-certificates unzip wget && \
     rm -f /tmp/pocketbase.zip
 
 WORKDIR /pb
-EXPOSE 8090
+EXPOSE 8080
 
-CMD ["/pb/pocketbase", "serve", "--http=0.0.0.0:8090", "--dir=/pb/pb_data", "--publicDir=/pb/pb_public"]
+CMD ["/pb/pocketbase", "serve", "--http=0.0.0.0:8080", "--dir=/pb/pb_data", "--publicDir=/pb/pb_public"]

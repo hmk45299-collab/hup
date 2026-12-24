@@ -46,6 +46,9 @@ Tùy chọn này giữ collection xác thực `users` có sẵn mà các quan h�
 PocketBase tự thêm các field hệ thống `id`, `created` và `updated`.
 Việc import bản mới cũng thêm field `rejectionReason` cho collection `deposits`,
 dùng để lưu và hiển thị lý do admin từ chối lệnh nạp.
+Collection `vip_overrides` lưu cấp VIP admin đặt thủ công (1–5); để trống record
+thì VIP tiếp tục tự tính theo điều kiện nạp và đội nhóm. Collection này chỉ cho
+phép admin tạo, sửa hoặc xóa để thành viên không thể tự nâng cấp.
 
 ## Kết nối frontend
 

@@ -13900,7 +13900,7 @@ function vi() {
         user: e,
         profile: t,
         reloadProfile: n
-    } = D(), [r, i] = l.useState([]), [a, o] = l.useState([]), [s, c] = l.useState([]), [u, d] = l.useState([]), [f, p] = l.useState(``), [m, h] = l.useState(``), [g, _] = l.useState(``), [depositQualified, setDepositQualified] = l.useState(!1), [qualifiedF1, setQualifiedF1] = l.useState(0), v = t?.inviteCode || (e ? e.id.slice(0, 8).toUpperCase() : ``), b = v ? `${window.location.origin}/#/tai-khoan?ref=${encodeURIComponent(v)}` : ``, te = l.useCallback(async () => {
+    } = D(), [r, i] = l.useState([]), [a, o] = l.useState([]), [s, c] = l.useState([]), [u, d] = l.useState([]), [f, p] = l.useState(``), [m, h] = l.useState(``), [g, _] = l.useState(``), [depositQualified, setDepositQualified] = l.useState(!1), [qualifiedF1, setQualifiedF1] = l.useState(0), [manualVipLevel, setManualVipLevel] = l.useState(0), v = t?.inviteCode || (e ? e.id.slice(0, 8).toUpperCase() : ``), b = v ? `${window.location.origin}/#/tai-khoan?ref=${encodeURIComponent(v)}` : ``, te = l.useCallback(async () => {
         if (e && v) try {
             let [t, n, r, a] = await Promise.all([y(`referrals`, {
                 filter: `referrer="${v}"`,
@@ -13923,7 +13923,12 @@ function vi() {
             setDepositQualified(await agHasDeposit(e.id));
             let levelOne = (t.items || []).filter(e => Number(e.level) === 1);
             let qualifiedMembers = await Promise.all(levelOne.map(e => agHasDeposit(typeof e.member == `string` ? e.member : e.member?.id || ``)));
-            setQualifiedF1(qualifiedMembers.filter(Boolean).length)
+            setQualifiedF1(qualifiedMembers.filter(Boolean).length);
+            let override = await y(`vip_overrides`, {
+                filter: `user="${e.id}"`,
+                perPage: 1
+            });
+            setManualVipLevel(Number(override.items?.[0]?.level) || 0)
         } catch {}
     }, [e, v]);
     if (l.useEffect(() => {
@@ -14088,7 +14093,7 @@ function vi() {
     let ne = depositQualified ? qualifiedF1 : 0,
         T = r.filter(e => e.level === 2).length,
         re = r.filter(e => e.level === 3).length,
-        E = depositQualified ? pe(ne) : {
+        E = manualVipLevel > 0 ? fe[manualVipLevel - 1] : depositQualified ? pe(ne) : {
             id: `locked`,
             name: `Chưa mở VIP`,
             f1: 0,
@@ -14097,7 +14102,7 @@ function vi() {
             need: 0,
             perk: `Nạp thành công tối thiểu 100.000đ để mở VIP 1`
         },
-        O = function(e) {
+        O = manualVipLevel > 0 ? null : function(e) {
             return fe.find(t => t.need > e) ?? null
         }(ne),
         ie = O ? Math.min(100, Math.round(ne / O.need * 100)) : 100,
@@ -14271,12 +14276,14 @@ function vi() {
             children: `Thăng cấp VIP`
         }), w.jsxs(`p`, {
             className: `fs-small text-ink-muted mt-1`,
-            children: depositQualified ? [`Đủ thành viên F1 đã nạp tối thiểu `, w.jsx(`b`, {
+            children: manualVipLevel > 0 ? [`Cấp VIP hiện tại được admin đặt thủ công: `, w.jsx(`b`, {
+                children: E.name
+            }), `.`] : depositQualified ? [`Đủ thành viên F1 đã nạp tối thiểu `, w.jsx(`b`, {
                 children: `100.000đ`
             }), ` thì tự động lên cấp và tăng hoa hồng.`] : [`Chưa mở VIP. Hãy nạp thành công tối thiểu `, w.jsx(`b`, {
                 children: `100.000đ`
             }), ` để kích hoạt VIP 1 và tính thành viên F1 hợp lệ.`]
-        }), !depositQualified && w.jsx(`a`, {
+        }), !depositQualified && manualVipLevel === 0 && w.jsx(`a`, {
             href: `#/nap-tien`,
             className: `btn-primary mt-3 inline-flex`,
             children: `Nạp tối thiểu 100.000đ`
@@ -14308,7 +14315,7 @@ function vi() {
             className: `flex flex-col gap-2 mt-3`,
             children: fe.map(e => {
                 let t = e.id === E.id,
-                    n = !depositQualified || ne < e.need;
+                    n = manualVipLevel > 0 ? fe.indexOf(e) > manualVipLevel - 1 : !depositQualified || ne < e.need;
                 return w.jsxs(`div`, {
                     className: `card p-4 flex flex-wrap items-center justify-between gap-3 ` + (t ? `border-primary/50 bg-primary-glow` : ``),
                     children: [w.jsxs(`div`, {
@@ -15229,8 +15236,19 @@ function agAdminPage() {
         let alive = !0;
         setBusy(!0), setMessage(``);
         let url = tab === `users` ? `/collections/profiles/records?sort=-created&perPage=100&expand=user` : `/collections/${tab}/records?sort=-created&perPage=100`;
-        agAdminFetch(url, {}, tok).then(e => {
-            alive && setRows(e.items || [])
+        agAdminFetch(url, {}, tok).then(async e => {
+            let items = e.items || [];
+            if (tab === `users`) try {
+                let overrides = await agAdminFetch(`/collections/vip_overrides/records?perPage=500`, {}, tok),
+                    levelsByUser = new Map((overrides.items || []).map(item => [typeof item.user === `string` ? item.user : item.user?.id, Number(item.level) || 0]));
+                items = items.map(profile => ({
+                    ...profile,
+                    vipOverride: levelsByUser.get(typeof profile.user === `string` ? profile.user : profile.user?.id) || 0
+                }))
+            } catch {
+                if (alive) setMessage(`Không tải được cấp VIP thủ công. Hãy import collection vip_overrides trong pb_collections.json.`)
+            }
+            alive && setRows(items)
         }).catch(e => {
             if (!alive) return;
             setMessage(e.message || `Không tải được dữ liệu.`), /401|403/.test(String(e.status)) && (agAdminSet(``), setTok(``))
@@ -15260,6 +15278,32 @@ function agAdminPage() {
 
     function uidOf(e) {
         return typeof e.user == `string` ? e.user : e.user && e.user.id || ``
+    }
+
+    async function setManualVip(profile, level) {
+        let userId = uidOf(profile),
+            filter = encodeURIComponent(`user="${userId}"`),
+            existing = await agAdminFetch(`/collections/vip_overrides/records?filter=${filter}&perPage=1`, {}, tok),
+            record = (existing.items || [])[0];
+        if (level === 0) {
+            if (record) await agAdminFetch(`/collections/vip_overrides/records/${record.id}`, {
+                method: `DELETE`
+            }, tok);
+            return
+        }
+        if (record) await agAdminFetch(`/collections/vip_overrides/records/${record.id}`, {
+            method: `PATCH`,
+            body: {
+                level
+            }
+        }, tok);
+        else await agAdminFetch(`/collections/vip_overrides/records`, {
+            method: `POST`,
+            body: {
+                user: userId,
+                level
+            }
+        }, tok)
     }
 
     async function loadAccountActivity(userId) {
@@ -15439,6 +15483,29 @@ function agAdminPage() {
                     }), w.jsxs(`p`, {
                         className: `fs-small text-ink-faint`,
                         children: [`Mã giới thiệu: `, e.inviteCode || `—`]
+                    }), w.jsx(`p`, {
+                        className: `fs-small text-ink-faint`,
+                        children: e.vipOverride ? `VIP thủ công: VIP ${e.vipOverride}` : `VIP: Tự động`
+                    }), w.jsxs(`div`, {
+                        className: `mt-2 flex items-center gap-2`,
+                        children: [w.jsx(`label`, {
+                            className: `fs-small text-ink-muted`,
+                            htmlFor: `vip-override-${e.id}`,
+                            children: `Đặt VIP`
+                        }), w.jsxs(`select`, {
+                            id: `vip-override-${e.id}`,
+                            className: `field !w-auto !py-1`,
+                            value: e.vipOverride || 0,
+                            disabled: busy,
+                            onChange: event => run(() => setManualVip(e, Number(event.target.value))),
+                            children: [w.jsx(`option`, {
+                                value: 0,
+                                children: `Tự động`
+                            }), [1, 2, 3, 4, 5].map(level => w.jsx(`option`, {
+                                value: level,
+                                children: `VIP ${level}`
+                            }, level))]
+                        })]
                     })] : [w.jsx(`p`, {
                         className: `font-semibold text-sm`,
                         children: S(e.amount)

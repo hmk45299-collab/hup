@@ -22,6 +22,23 @@
     "options": {}
   },
   {
+    "id": "aegisvipover01",
+    "name": "vip_overrides",
+    "type": "base",
+    "system": false,
+    "listRule": "@request.auth.id != ''",
+    "viewRule": "@request.auth.id != ''",
+    "createRule": null,
+    "updateRule": null,
+    "deleteRule": null,
+    "schema": [
+      { "id": "vpo00001", "name": "user", "type": "relation", "required": true, "options": { "collectionId": "_pb_users_auth_", "cascadeDelete": false, "minSelect": null, "maxSelect": 1, "displayFields": [] } },
+      { "id": "vpo00002", "name": "level", "type": "number", "required": true, "options": { "min": 1, "max": 5, "noDecimal": true } }
+    ],
+    "indexes": ["CREATE UNIQUE INDEX idx_vip_overrides_user ON vip_overrides (user)"],
+    "options": {}
+  },
+  {
     "id": "aegispurchase01",
     "name": "purchases",
     "type": "base",

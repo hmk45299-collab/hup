@@ -17,18 +17,13 @@ onRecordAfterCreateRequest((e) => {
     );
     if (paid.length > 0) return;
 
-    // Mã người mời: ưu tiên bản ghi referrals cấp 1, nếu không có thì dùng profiles.referredBy.
+    // Mã người mời lấy từ profiles.referredBy của người mua. Không dùng bảng `referrals`
+    // vì quy tắc API cho phép bất kỳ tài khoản nào tự tạo bản ghi ở đó (có thể giả mạo F1).
     let code = "";
-    const refs = dao.findRecordsByFilter(
-      "referrals", "member = {:m} && level = 1", "", 1, 0, { m: buyerId }
+    const buyerProfiles = dao.findRecordsByFilter(
+      "profiles", "user = {:u}", "", 1, 0, { u: buyerId }
     );
-    if (refs.length > 0) code = String(refs[0].get("referrer") || "");
-    if (!code) {
-      const buyerProfiles = dao.findRecordsByFilter(
-        "profiles", "user = {:u}", "", 1, 0, { u: buyerId }
-      );
-      if (buyerProfiles.length > 0) code = String(buyerProfiles[0].get("referredBy") || "");
-    }
+    if (buyerProfiles.length > 0) code = String(buyerProfiles[0].get("referredBy") || "");
     code = code.trim().toUpperCase();
     if (!code) return;
 

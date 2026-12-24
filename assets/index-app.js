@@ -12136,8 +12136,8 @@ function Sr() {
             }
         }
         if (localStorage.getItem(xr)) return;
-        let t = window.setTimeout(() => i(!0), 900);
-        return () => window.clearTimeout(t)
+        let timer = window.setTimeout(() => i(!0), 900);
+        return () => window.clearTimeout(timer)
     }, [e, t]), l.useEffect(() => {
         if (!r || !e) return;
         let t = !0;

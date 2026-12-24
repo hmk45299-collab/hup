@@ -13897,7 +13897,7 @@ function vi() {
         user: e,
         profile: t,
         reloadProfile: n
-    } = D(), [r, i] = l.useState([]), [a, o] = l.useState([]), [s, c] = l.useState([]), [u, d] = l.useState([]), [f, p] = l.useState(``), [m, h] = l.useState(``), [g, _] = l.useState(``), v = t?.inviteCode || (e ? e.id.slice(0, 8).toUpperCase() : ``), b = v ? `${window.location.origin}/#/tai-khoan?ref=${encodeURIComponent(v)}` : ``, te = l.useCallback(async () => {
+    } = D(), [r, i] = l.useState([]), [a, o] = l.useState([]), [s, c] = l.useState([]), [u, d] = l.useState([]), [f, p] = l.useState(``), [m, h] = l.useState(``), [g, _] = l.useState(``), [depositQualified, setDepositQualified] = l.useState(!1), [qualifiedF1, setQualifiedF1] = l.useState(0), v = t?.inviteCode || (e ? e.id.slice(0, 8).toUpperCase() : ``), b = v ? `${window.location.origin}/#/tai-khoan?ref=${encodeURIComponent(v)}` : ``, te = l.useCallback(async () => {
         if (e && v) try {
             let [t, n, r, a] = await Promise.all([y(`referrals`, {
                 filter: `referrer="${v}"`,
@@ -13916,7 +13916,11 @@ function vi() {
                 perPage: 1,
                 fields: `id`
             })]);
-            i(t.items), o(n.items), c(r.items), d(a.items)
+            i(t.items), o(n.items), c(r.items), d(a.items);
+            setDepositQualified(await agHasDeposit(e.id));
+            let levelOne = (t.items || []).filter(e => Number(e.level) === 1);
+            let qualifiedMembers = await Promise.all(levelOne.map(e => agHasDeposit(typeof e.member == `string` ? e.member : e.member?.id || ``)));
+            setQualifiedF1(qualifiedMembers.filter(Boolean).length)
         } catch {}
     }, [e, v]);
     if (l.useEffect(() => {
@@ -14078,10 +14082,18 @@ function vi() {
             })]
         })
     }
-    let ne = r.filter(e => e.level === 1).length,
+    let ne = depositQualified ? qualifiedF1 : 0,
         T = r.filter(e => e.level === 2).length,
         re = r.filter(e => e.level === 3).length,
-        E = pe(ne),
+        E = depositQualified ? pe(ne) : {
+            id: `locked`,
+            name: `Chưa mở VIP`,
+            f1: 0,
+            f2: 0,
+            f3: 0,
+            need: 0,
+            perk: `Nạp thành công tối thiểu 100.000đ để mở VIP 1`
+        },
         O = function(e) {
             return fe.find(t => t.need > e) ?? null
         }(ne),
@@ -14256,9 +14268,15 @@ function vi() {
             children: `Thăng cấp VIP`
         }), w.jsxs(`p`, {
             className: `fs-small text-ink-muted mt-1`,
-            children: [`Bắt đầu từ `, w.jsx(`b`, {
-                children: `VIP 1 — 30%`
-            }), `. Đủ số thành viên F1 là tự động lên cấp, hoa hồng tăng theo.`]
+            children: depositQualified ? [`Đủ thành viên F1 đã nạp tối thiểu `, w.jsx(`b`, {
+                children: `100.000đ`
+            }), ` thì tự động lên cấp và tăng hoa hồng.`] : [`Chưa mở VIP. Hãy nạp thành công tối thiểu `, w.jsx(`b`, {
+                children: `100.000đ`
+            }), ` để kích hoạt VIP 1 và tính thành viên F1 hợp lệ.`]
+        }), !depositQualified && w.jsx(`a`, {
+            href: `#/nap-tien`,
+            className: `btn-primary mt-3 inline-flex`,
+            children: `Nạp tối thiểu 100.000đ`
         }), O && w.jsxs(`div`, {
             className: `card p-4 mt-3`,
             children: [w.jsxs(`div`, {
@@ -14287,7 +14305,7 @@ function vi() {
             className: `flex flex-col gap-2 mt-3`,
             children: fe.map(e => {
                 let t = e.id === E.id,
-                    n = ne < e.need;
+                    n = !depositQualified || ne < e.need;
                 return w.jsxs(`div`, {
                     className: `card p-4 flex flex-wrap items-center justify-between gap-3 ` + (t ? `border-primary/50 bg-primary-glow` : ``),
                     children: [w.jsxs(`div`, {

@@ -10555,6 +10555,20 @@ async function agHasDeposit(e) {
     }
 }
 
+async function agHasPurchase(e) {
+    if (!e) return !1;
+    try {
+        let t = await y(`purchases`, {
+            filter: `user="${e}"`,
+            perPage: 1,
+            fields: `id`
+        });
+        return (t.items || []).length > 0
+    } catch {
+        return !1
+    }
+}
+
 function agAdminToken() {
     return localStorage.getItem(`aegis_admin_token`) || ``
 }
@@ -10864,7 +10878,7 @@ var ce = [{
         tag: `Phổ biến`,
         highlight: !0,
         summary: `Dành cho thành viên đã quen nền tảng, tối ưu dòng tiền theo tuần.`,
-        features: [`Lợi nhuận 17,5%/ngày`, `Thời hạn 20 ngày`, `Hoa hồng đội nhóm 3 cấp`, `Ưu tiên duyệt lệnh rút`]
+        features: [`Lợi nhuận 17,5%/ngày`, `Thời hạn 20 ngày`, `Hoa hồng F1 15.000₫ mỗi người`, `Ưu tiên duyệt lệnh rút`]
     }, {
         id: `sv-13`,
         name: `Gói Chuyên Nghiệp`,
@@ -10936,7 +10950,7 @@ var ce = [{
         f2: 10,
         f3: 5,
         need: 0,
-        perk: `Mở khoá hoa hồng 3 cấp ngay khi có mã giới thiệu`
+        perk: `Mở khoá hoa hồng F1 ngay khi có mã giới thiệu`
     }, {
         id: `vip2`,
         name: `VIP 2`,
@@ -10968,7 +10982,7 @@ var ce = [{
         f2: 15,
         f3: 10,
         need: 100,
-        perk: `Hoa hồng cao nhất · thưởng quý cho đội nhóm`
+        perk: `Thưởng quý cho đội nhóm`
     }];
 
 function pe(e) {
@@ -11000,21 +11014,21 @@ var me = [{
     }, {
         id: `f1-3`,
         title: `Mời 3 người bạn`,
-        desc: `3 thành viên F1 đăng ký bằng mã giới thiệu của bạn.`,
+        desc: `3 thành viên F1 đã mua gói, đăng ký bằng mã giới thiệu của bạn.`,
         reward: 5e4,
         target: 3,
         kind: `f1`
     }, {
         id: `f1-10`,
         title: `Xây đội 10 người`,
-        desc: `Đạt 10 thành viên F1 — mở khoá VIP 2.`,
+        desc: `Đạt 10 thành viên F1 đã mua gói — mở khoá VIP 2.`,
         reward: 2e5,
         target: 10,
         kind: `f1`
     }, {
         id: `f1-30`,
         title: `Đội nhóm 30 người`,
-        desc: `Đạt 30 thành viên F1 — mở khoá VIP 4.`,
+        desc: `Đạt 30 thành viên F1 đã mua gói — mở khoá VIP 4.`,
         reward: 5e5,
         target: 30,
         kind: `f1`
@@ -12202,8 +12216,8 @@ function Sr() {
                 className: `welcome-list`,
                 children: [w.jsxs(`li`, {
                     children: [w.jsxs(`b`, {
-                        children: [d.f1, `%`]
-                    }), ` hoa hồng F1 — mở khoá ngay khi có mã giới thiệu`]
+                        children: `15.000₫`
+                    }), ` hoa hồng mỗi F1 mua gói — mở khoá ngay khi có mã giới thiệu`]
                 }), w.jsxs(`li`, {
                     children: [`Lãi từ `, w.jsx(`b`, {
                         children: `17%/ngày`
@@ -12211,9 +12225,7 @@ function Sr() {
                         children: `100.000₫`
                     })]
                 }), w.jsxs(`li`, {
-                    children: [`Điểm danh, nhiệm vụ đội nhóm và thưởng VIP lên tới `, w.jsx(`b`, {
-                        children: `40%`
-                    })]
+                    children: `Điểm danh, nhiệm vụ đội nhóm và thưởng thăng cấp VIP`
                 })]
             }), a === `done` || a === `claimed` ? w.jsxs(`div`, {
                 className: `welcome-done`,
@@ -12574,7 +12586,7 @@ function ni() {
                         children: [
                             [`100K₫`, `Vốn vào tối thiểu`],
                             [`17%/ngày`, `Lãi gói khởi đầu`],
-                            [`30%`, `Hoa hồng F1`]
+                            [`15.000₫`, `Hoa hồng mỗi F1`]
                         ].map(([e, t]) => w.jsxs(`div`, {
                             className: `card px-4 py-3`,
                             children: [w.jsx(`dt`, {
@@ -12614,11 +12626,11 @@ function ni() {
                                 className: `fs-heading font-title font-extrabold mt-3`,
                                 children: [`Hoa hồng `, w.jsx(`span`, {
                                     className: `text-primary-dark`,
-                                    children: `30%`
-                                }), ` mỗi thành viên F1`]
+                                    children: `15.000₫`
+                                }), ` mỗi thành viên F1 mua gói`]
                             }), w.jsx(`p`, {
                                 className: `fs-small text-ink-muted mt-2 max-w-2xl`,
-                                children: `Bắt đầu từ VIP 1 với 30% hoa hồng trực tiếp, mở rộng 3 cấp đội nhóm. Càng xây đội nhóm, cấp VIP càng cao — hoa hồng F1 lên tới 40%.`
+                                children: `Mỗi thành viên F1 mở gói đầu tiên, bạn nhận 15.000₫ cộng thẳng vào số dư. Càng nhiều F1 đã mua gói, cấp VIP và thưởng nhiệm vụ càng cao.`
                             })]
                         }), w.jsxs(se, {
                             to: `/doi-nhom`,
@@ -12631,16 +12643,8 @@ function ni() {
                         className: `grid-auto mt-6`,
                         children: [{
                             level: `F1`,
-                            rate: `30%`,
-                            text: `Người đăng ký trực tiếp bằng mã của bạn.`
-                        }, {
-                            level: `F2`,
-                            rate: `10%`,
-                            text: `Thành viên do F1 của bạn giới thiệu.`
-                        }, {
-                            level: `F3`,
-                            rate: `5%`,
-                            text: `Thành viên do F2 giới thiệu.`
+                            rate: `15.000₫`,
+                            text: `Người đăng ký bằng mã của bạn và đã mua gói đầu tiên. Mỗi F1 chỉ tính một lần.`
                         }].map(e => w.jsxs(`div`, {
                             className: `card p-5`,
                             children: [w.jsxs(`div`, {
@@ -13035,7 +13039,7 @@ function si() {
                 [`từ 100.000₫`, `Vốn tối thiểu`],
                 [`17% – 19%`, `Lãi mỗi ngày`],
                 [`15 – 45 ngày`, `Kỳ hạn linh hoạt`],
-                [`30%`, `Hoa hồng F1`]
+                [`15.000₫`, `Hoa hồng mỗi F1`]
             ].map(([e, t]) => w.jsxs(`div`, {
                 className: `min-w-0`,
                 children: [w.jsx(`p`, {
@@ -13922,7 +13926,7 @@ function vi() {
             i(t.items), o(n.items), c(r.items), d(a.items);
             setDepositQualified(await agHasDeposit(e.id));
             let levelOne = (t.items || []).filter(e => Number(e.level) === 1);
-            let qualifiedMembers = await Promise.all(levelOne.map(e => agHasDeposit(typeof e.member == `string` ? e.member : e.member?.id || ``)));
+            let qualifiedMembers = await Promise.all(levelOne.map(e => agHasPurchase(typeof e.member == `string` ? e.member : e.member?.id || ``)));
             setQualifiedF1(qualifiedMembers.filter(Boolean).length);
             let override = await y(`vip_overrides`, {
                 filter: `user="${e.id}"`,
@@ -13942,7 +13946,7 @@ function vi() {
             }), w.jsxs(`p`, {
                 className: `fs-body text-ink-muted mt-2`,
                 children: [`Đăng nhập để nhận `, w.jsx(`b`, {
-                    children: `30% hoa hồng F1`
+                    children: `15.000₫ hoa hồng mỗi F1 mua gói`
                 }), ` và theo dõi đội nhóm của bạn.`]
             }), w.jsx(`button`, {
                 type: `button`,
@@ -13958,33 +13962,23 @@ function vi() {
                     }), ` Chương trình hoa hồng`]
                 }), w.jsxs(`p`, {
                     className: `fs-stat font-title font-extrabold text-primary-dark mt-3`,
-                    children: [e.f1, `% `, w.jsx(`span`, {
+                    children: [`15.000₫ `, w.jsx(`span`, {
                         className: `fs-subheading font-semibold`,
-                        children: `hoa hồng F1`
+                        children: `hoa hồng mỗi F1 mua gói`
                     })]
                 }), w.jsxs(`p`, {
                     className: `fs-small text-ink-muted mt-1`,
-                    children: [`Bắt đầu ngay từ `, w.jsx(`b`, {
-                        children: e.name
-                    }), ` · F2 `, e.f2, `% · F3 `, e.f3, `% — cộng trực tiếp vào số dư khi đội nhóm phát sinh lợi nhuận.`]
+                    children: `Cộng thẳng vào số dư khi thành viên bạn mời mở gói đầu tiên.`
                 })]
             }), w.jsx(`h2`, {
                 className: `fs-subheading font-title font-bold mt-8`,
-                children: `Hoa hồng 3 cấp`
+                children: `Hoa hồng F1`
             }), w.jsx(`div`, {
                 className: `grid-auto mt-3`,
                 children: [{
                     level: `F1`,
-                    rate: e.f1,
-                    text: `Thành viên đăng ký trực tiếp bằng mã của bạn.`
-                }, {
-                    level: `F2`,
-                    rate: e.f2,
-                    text: `Thành viên do F1 của bạn giới thiệu.`
-                }, {
-                    level: `F3`,
-                    rate: e.f3,
-                    text: `Thành viên do F2 giới thiệu — vẫn được tính.`
+                    rate: `15.000₫`,
+                    text: `Thành viên đăng ký bằng mã của bạn và đã mua gói đầu tiên. Mỗi F1 chỉ tính một lần.`
                 }].map(e => w.jsxs(`div`, {
                     className: `card p-5`,
                     children: [w.jsxs(`div`, {
@@ -13994,7 +13988,7 @@ function vi() {
                             children: e.level
                         }), w.jsxs(`span`, {
                             className: `font-title text-xl font-extrabold text-primary-dark`,
-                            children: [e.rate, `%`]
+                            children: e.rate
                         })]
                     }), w.jsx(`p`, {
                         className: `fs-small text-ink-muted mt-2`,
@@ -14006,9 +14000,7 @@ function vi() {
                 children: `Thăng cấp VIP`
             }), w.jsxs(`p`, {
                 className: `fs-small text-ink-muted mt-1`,
-                children: [`Bắt đầu từ `, w.jsx(`b`, {
-                    children: `VIP 1 — 30%`
-                }), `. Đủ số thành viên F1 là tự động lên cấp, hoa hồng tăng theo.`]
+                children: `Bắt đầu từ VIP 1. Đủ số thành viên F1 đã mua gói là tự động lên cấp.`
             }), w.jsx(`div`, {
                 className: `flex flex-col gap-2 mt-3`,
                 children: fe.map(e => w.jsxs(`div`, {
@@ -14039,7 +14031,7 @@ function vi() {
                         className: `text-right shrink-0`,
                         children: [w.jsxs(`p`, {
                             className: `font-title font-bold text-primary-dark`,
-                            children: [`F1 `, e.f1, `%`]
+                            children: `15.000₫ / F1`
                         }), w.jsx(`p`, {
                             className: `fs-small text-ink-faint`,
                             children: e.need === 0 ? `Mặc định` : `Cần ${e.need} F1`
@@ -14086,7 +14078,7 @@ function vi() {
                 type: `button`,
                 className: `btn-primary mt-5 w-full`,
                 onClick: () => oe(`/tai-khoan`),
-                children: `Đăng nhập để nhận 30% hoa hồng`
+                children: `Đăng nhập để nhận hoa hồng F1`
             })]
         })
     }
@@ -14144,9 +14136,9 @@ function vi() {
             children: `Hoa hồng & Đội nhóm`
         }), w.jsxs(`p`, {
             className: `fs-body text-ink-muted mt-2`,
-            children: [`Chia sẻ mã giới thiệu — mỗi thành viên F1 đầu tư, bạn nhận tới`, ` `, w.jsx(`b`, {
+            children: [`Chia sẻ mã giới thiệu — mỗi thành viên F1 mua gói đầu tiên, bạn nhận`, ` `, w.jsx(`b`, {
                 className: `text-primary-dark`,
-                children: `30% hoa hồng`
+                children: `15.000₫ hoa hồng`
             }), `.`]
         }), w.jsx(`section`, {
             className: `mt-5 rounded-3xl border border-primary/30 bg-primary-glow p-5 sm:p-6`,
@@ -14161,13 +14153,13 @@ function vi() {
                         }), ` Chương trình hoa hồng`]
                     }), w.jsxs(`p`, {
                         className: `fs-stat font-title font-extrabold text-primary-dark mt-3`,
-                        children: [E.f1, `% `, w.jsx(`span`, {
+                        children: [`15.000₫ `, w.jsx(`span`, {
                             className: `fs-subheading font-semibold`,
-                            children: `hoa hồng F1`
+                            children: `hoa hồng mỗi F1 mua gói`
                         })]
                     }), w.jsxs(`p`, {
                         className: `fs-small text-ink-muted mt-1`,
-                        children: [`Cấp `, E.name, ` · F2 `, E.f2, `% · F3 `, E.f3, `% — cộng trực tiếp vào số dư khi đội nhóm phát sinh lợi nhuận.`]
+                        children: [`Cấp `, E.name, ` — cộng thẳng vào số dư khi F1 của bạn mở gói đầu tiên.`]
                     })]
                 }), w.jsxs(`div`, {
                     className: `min-w-0`,
@@ -14203,7 +14195,7 @@ function vi() {
                 icon: gr,
                 label: `Thành viên F1`,
                 value: String(ne),
-                note: `F2: ${T} · F3: ${re}`
+                note: `Chỉ tính F1 đã mua gói`
             }, {
                 icon: tn,
                 label: `Cấp độ hiện tại`,
@@ -14240,21 +14232,13 @@ function vi() {
             })
         }), w.jsx(`h2`, {
             className: `fs-subheading font-title font-bold mt-8`,
-            children: `Hoa hồng 3 cấp`
+            children: `Hoa hồng F1`
         }), w.jsx(`div`, {
             className: `grid-auto mt-3`,
             children: [{
                 level: `F1`,
-                rate: E.f1,
-                text: `Thành viên đăng ký trực tiếp bằng mã của bạn.`
-            }, {
-                level: `F2`,
-                rate: E.f2,
-                text: `Thành viên do F1 của bạn giới thiệu.`
-            }, {
-                level: `F3`,
-                rate: E.f3,
-                text: `Thành viên do F2 giới thiệu — vẫn được tính.`
+                rate: `15.000₫`,
+                text: `Thành viên đăng ký bằng mã của bạn và đã mua gói đầu tiên. Mỗi F1 chỉ tính một lần.`
             }].map(e => w.jsxs(`div`, {
                 className: `card p-5`,
                 children: [w.jsxs(`div`, {
@@ -14264,7 +14248,7 @@ function vi() {
                         children: e.level
                     }), w.jsxs(`span`, {
                         className: `font-title text-xl font-extrabold text-primary-dark`,
-                        children: [e.rate, `%`]
+                        children: e.rate
                     })]
                 }), w.jsx(`p`, {
                     className: `fs-small text-ink-muted mt-2`,
@@ -14278,9 +14262,11 @@ function vi() {
             className: `fs-small text-ink-muted mt-1`,
             children: manualVipLevel > 0 ? [`Cấp VIP hiện tại được admin đặt thủ công: `, w.jsx(`b`, {
                 children: E.name
-            }), `.`] : depositQualified ? [`Đủ thành viên F1 đã nạp tối thiểu `, w.jsx(`b`, {
-                children: `100.000đ`
-            }), ` thì tự động lên cấp và tăng hoa hồng.`] : [`Chưa mở VIP. Hãy nạp thành công tối thiểu `, w.jsx(`b`, {
+            }), `.`] : depositQualified ? [`Đủ thành viên F1 đã `, w.jsx(`b`, {
+                children: `mua gói đầu tư`
+            }), ` thì tự động lên cấp. Mỗi F1 mua gói bạn nhận `, w.jsx(`b`, {
+                children: `15.000đ`
+            }), `.`] : [`Chưa mở VIP. Hãy nạp thành công tối thiểu `, w.jsx(`b`, {
                 children: `100.000đ`
             }), ` để kích hoạt VIP 1 và tính thành viên F1 hợp lệ.`]
         }), !depositQualified && manualVipLevel === 0 && w.jsx(`a`, {
@@ -14344,7 +14330,7 @@ function vi() {
                         className: `text-right shrink-0`,
                         children: [w.jsxs(`p`, {
                             className: `font-title font-bold text-primary-dark`,
-                            children: [`F1 `, e.f1, `%`]
+                            children: `15.000₫ / F1`
                         }), w.jsx(`p`, {
                             className: `fs-small text-ink-faint`,
                             children: e.need === 0 ? `Mặc định` : `Cần ${e.need} F1`
@@ -14480,7 +14466,7 @@ var yi = [{
 }, {
     path: `/doi-nhom`,
     label: `Hoa hồng`,
-    desc: `30% F1`,
+    desc: `15.000₫ / F1`,
     icon: gr
 }, {
     path: `/diem-danh`,
@@ -15034,7 +15020,7 @@ var ta = [{
     a: `Vào mục Nạp tiền, chọn số tiền và tạo lệnh. Hệ thống hiển thị mã QR và nội dung chuyển khoản; khi nhận đủ tiền, số dư được cộng tự động, không cần chờ duyệt tay.`
 }, {
     q: `Mã giới thiệu dùng để làm gì?`,
-    a: `Khi thành viên mới đăng ký bằng mã của bạn, bạn có thể theo dõi đội nhóm tại trang Đội nhóm và nhận hoa hồng theo quy định của chương trình.`
+    a: `Khi thành viên mới đăng ký bằng mã của bạn, bạn có thể theo dõi đội nhóm tại trang Đội nhóm và nhận 15.000₫ hoa hồng cho mỗi thành viên F1 mở gói đầu tiên (mỗi F1 chỉ tính một lần).`
 }, {
     q: `Rút tiền mất bao lâu?`,
     a: `Yêu cầu rút tiền được ghi nhận và xử lý theo quy trình. Bạn có thể theo dõi trạng thái ngay tại trang Rút tiền.`

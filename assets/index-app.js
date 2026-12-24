@@ -14544,9 +14544,7 @@ function xi() {
                     e.preventDefault(), _(!0), y(``);
                     try {
                         if (!agIsValidPhone(s)) throw Error(`Số điện thoại không hợp lệ. Hãy nhập số di động Việt Nam gồm 10 số, bắt đầu bằng 03, 05, 07, 08 hoặc 09.`);
-                        if (a === `login`) await n(s.trim(), u);
-                        else await r(s.trim(), u, f.trim() || s.trim(), m);
-                        window.location.reload()
+                        a === `login` ? await n(s.trim(), u) : await r(s.trim(), u, f.trim() || s.trim(), m)
                     } catch (e) {
                         y(e instanceof Error ? e.message : `Không đăng nhập được, vui lòng kiểm tra lại.`)
                     } finally {
@@ -15479,10 +15477,48 @@ function ra() {
         children: [t, w.jsx(Ag, {})]
     })
 }
-u.createRoot(document.getElementById(`root`)).render(w.jsx(l.StrictMode, {
-    children: w.jsx(function() {
-        return w.jsxs(E, {
-            children: [w.jsx(ra, {}), w.jsx(Sr, {})]
-        })
-    }, {})
+
+class AgErrorBoundary extends l.Component {
+    constructor(e) {
+        super(e);
+        this.state = {
+            error: null
+        }
+    }
+    static getDerivedStateFromError(e) {
+        return {
+            error: e
+        }
+    }
+    componentDidCatch(e) {
+        console.error(`AEGIS application render failed`, e)
+    }
+    render() {
+        if (this.state.error) return w.jsxs(`main`, {
+            className: `min-h-screen bg-surface-page text-ink-main p-6`,
+            children: [w.jsx(`h1`, {
+                className: `fs-heading font-title font-bold`,
+                children: `Không tải được trang`
+            }), w.jsx(`p`, {
+                className: `fs-body mt-3`,
+                children: String(this.state.error.message || this.state.error)
+            }), w.jsx(`button`, {
+                type: `button`,
+                className: `btn-primary mt-5`,
+                onClick: () => window.location.reload(),
+                children: `Tải lại trang`
+            })]
+        });
+        return this.props.children
+    }
+}
+
+u.createRoot(document.getElementById(`root`)).render(w.jsx(AgErrorBoundary, {
+    children: w.jsx(l.StrictMode, {
+        children: w.jsx(function() {
+            return w.jsxs(E, {
+                children: [w.jsx(ra, {}), w.jsx(Sr, {})]
+            })
+        }, {})
+    })
 }));

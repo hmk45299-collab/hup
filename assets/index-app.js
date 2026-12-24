@@ -14544,7 +14544,11 @@ function xi() {
                     e.preventDefault(), _(!0), y(``);
                     try {
                         if (!agIsValidPhone(s)) throw Error(`Số điện thoại không hợp lệ. Hãy nhập số di động Việt Nam gồm 10 số, bắt đầu bằng 03, 05, 07, 08 hoặc 09.`);
-                        a === `login` ? await n(s.trim(), u) : await r(s.trim(), u, f.trim() || s.trim(), m)
+                        if (a === `login`) await n(s.trim(), u);
+                        else {
+                            await r(s.trim(), u, f.trim() || s.trim(), m);
+                            window.location.reload()
+                        }
                     } catch (e) {
                         y(e instanceof Error ? e.message : `Không đăng nhập được, vui lòng kiểm tra lại.`)
                     } finally {

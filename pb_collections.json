@@ -80,7 +80,8 @@
       { "id": "dep00004", "name": "transferContent", "type": "text", "options": { "min": null, "max": 120, "pattern": "" } },
       { "id": "dep00005", "name": "status", "type": "text", "options": { "min": null, "max": 30, "pattern": "" } },
       { "id": "dep00006", "name": "expiresAt", "type": "text", "options": { "min": null, "max": 60, "pattern": "" } },
-      { "id": "dep00007", "name": "creditedAt", "type": "text", "options": { "min": null, "max": 60, "pattern": "" } }
+      { "id": "dep00007", "name": "creditedAt", "type": "text", "options": { "min": null, "max": 60, "pattern": "" } },
+      { "id": "dep00008", "name": "rejectionReason", "type": "text", "options": { "min": null, "max": 500, "pattern": "" } }
     ],
     "indexes": [],
     "options": {}

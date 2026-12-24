@@ -44,6 +44,8 @@ Sau khi đăng nhập Admin UI, vào **Settings > Import collections**, tải `p
 từ repository này lên, bật **Merge with the existing collections**, rồi mới xem lại và xác nhận.
 Tùy chọn này giữ collection xác thực `users` có sẵn mà các quan hệ hồ sơ cần dùng.
 PocketBase tự thêm các field hệ thống `id`, `created` và `updated`.
+Việc import bản mới cũng thêm field `rejectionReason` cho collection `deposits`,
+dùng để lưu và hiển thị lý do admin từ chối lệnh nạp.
 
 ## Kết nối frontend
 

@@ -13221,7 +13221,7 @@ function fi() {
                 filter: `user="${e.id}"`,
                 sort: `-created`,
                 perPage: 15,
-                fields: `id,orderCode,amount,status,created,expiresAt,creditedAt`
+                fields: `id,orderCode,amount,status,created,expiresAt,creditedAt,rejectionReason`
             });
             h(t.items)
         } catch {}
@@ -13237,11 +13237,11 @@ function fi() {
         async function t() {
             if (!e) try {
                 let r = await b(`deposits`, f.id, {
-                    fields: `id,orderCode,amount,status,created,expiresAt,creditedAt`
+                    fields: `id,orderCode,amount,status,created,expiresAt,creditedAt,rejectionReason`
                 });
                 if (e) return;
                 if (r.status !== `pending`) {
-                    p(r), r.status === `approved` && (T(!0), await n(), E());
+                    p(r), [`approved`, `credited`].includes(r.status) && (T(!0), await n()), E();
                     return
                 }
                 re.current = window.setTimeout(t, 4e3)
@@ -13506,6 +13506,9 @@ function fi() {
                         }), w.jsx(`p`, {
                             className: `fs-small text-ink-muted`,
                             children: C(e.created)
+                        }), e.rejectionReason && w.jsx(`p`, {
+                            className: `fs-small text-red-600 mt-1`,
+                            children: `Lý do từ chối: ${e.rejectionReason}`
                         })]
                     }), w.jsxs(`div`, {
                         className: `flex items-center gap-3`,
@@ -13513,8 +13516,8 @@ function fi() {
                             className: `font-semibold`,
                             children: S(e.amount)
                         }), w.jsx(`span`, {
-                            className: `badge ` + ((t = e.status) === `approved` ? `badge-green` : t === `pending` ? `badge-gold` : t === `failed` ? `badge-red` : `badge-grey`),
-                            children: (n = e.status) === `approved` ? `Đã cộng tiền` : n === `expired` ? `Hết hạn` : n === `failed` ? `Lỗi` : `Đang chờ`
+                            className: `badge ` + ([`approved`, `credited`].includes(t = e.status) ? `badge-green` : t === `pending` ? `badge-gold` : [`failed`, `rejected`].includes(t) ? `badge-red` : `badge-grey`),
+                            children: [`approved`, `credited`].includes(n = e.status) ? `Đã cộng tiền` : n === `expired` ? `Hết hạn` : n === `rejected` ? `Từ chối` : n === `failed` ? `Lỗi` : `Đang chờ`
                         })]
                     })]
                 }, e.id)
@@ -15200,15 +15203,26 @@ function Ag() {
 
 function agBadge(e) {
     let t = String(e || ``).toLowerCase(),
-        n = `badge ` + (/approv|credit|success|complet|paid|done/.test(t) ? `badge-green` : /reject|fail|cancel/.test(t) ? `badge-red` : `badge-gold`);
+        n = `badge ` + (/approv|credit|success|complet|paid|done|active/.test(t) ? `badge-green` : /reject|fail|cancel|expir/.test(t) ? `badge-red` : `badge-gold`),
+        labels = {
+            pending: `Chờ xử lý`,
+            credited: `Đã cộng tiền`,
+            approved: `Đã duyệt`,
+            rejected: `Từ chối`,
+            expired: `Hết hạn`,
+            active: `Đang hoạt động`,
+            completed: `Hoàn tất`,
+            failed: `Thất bại`,
+            cancelled: `Đã hủy`
+        };
     return w.jsx(`span`, {
         className: n,
-        children: e || `pending`
+        children: Object.prototype.hasOwnProperty.call(labels, t) ? labels[t] : e || `Chờ xử lý`
     })
 }
 
 function agAdminPage() {
-    let [tok, setTok] = l.useState(agAdminToken()), [ident, setIdent] = l.useState(``), [pw, setPw] = l.useState(``), [tab, setTab] = l.useState(`withdrawals`), [rows, setRows] = l.useState([]), [busy, setBusy] = l.useState(!1), [message, setMessage] = l.useState(``), [tick, setTick] = l.useState(0);
+    let [tok, setTok] = l.useState(agAdminToken()), [ident, setIdent] = l.useState(``), [pw, setPw] = l.useState(``), [tab, setTab] = l.useState(`withdrawals`), [rows, setRows] = l.useState([]), [busy, setBusy] = l.useState(!1), [message, setMessage] = l.useState(``), [tick, setTick] = l.useState(0), [expandedUser, setExpandedUser] = l.useState(``), [accountActivity, setAccountActivity] = l.useState({}), [activityLoading, setActivityLoading] = l.useState(``), [rejectingDepositId, setRejectingDepositId] = l.useState(``), [depositRejectReason, setDepositRejectReason] = l.useState(``);
 
     l.useEffect(() => {
         if (!tok) return;
@@ -15246,6 +15260,66 @@ function agAdminPage() {
 
     function uidOf(e) {
         return typeof e.user == `string` ? e.user : e.user && e.user.id || ``
+    }
+
+    async function loadAccountActivity(userId) {
+        setActivityLoading(userId), setMessage(``);
+        try {
+            let filter = encodeURIComponent(`user="${userId}"`),
+                fetchRecords = async collection => {
+                    let items = [],
+                        page = 1,
+                        totalPages = 1;
+                    do {
+                        let result = await agAdminFetch(`/collections/${collection}/records?filter=${filter}&sort=-created&perPage=100&page=${page}`, {}, tok);
+                        items.push(...(result.items || [])), totalPages = result.totalPages || 1, page++
+                    } while (page <= totalPages);
+                    return items
+                },
+                [purchases, deposits, withdrawals, transactions] = await Promise.all([fetchRecords(`purchases`), fetchRecords(`deposits`), fetchRecords(`withdrawals`), fetchRecords(`transactions`)]);
+            setAccountActivity(current => ({
+                ...current,
+                [userId]: {
+                    purchases,
+                    deposits,
+                    withdrawals,
+                    transactions
+                }
+            }))
+        } catch (e) {
+            setMessage(e.message || `Không tải được lịch sử thành viên.`)
+        } finally {
+            setActivityLoading(``)
+        }
+    }
+
+    function activitySection(title, items, renderItem) {
+        return w.jsxs(`section`, {
+            className: `rounded-xl border border-surface-line p-3`,
+            children: [w.jsx(`h3`, {
+                className: `font-semibold text-sm mb-2`,
+                children: `${title} (${items.length})`
+            }), items.length ? w.jsx(`div`, {
+                className: `flex flex-col gap-2`,
+                children: items.map(renderItem)
+            }) : w.jsx(`p`, {
+                className: `fs-small text-ink-faint`,
+                children: `Chưa có dữ liệu.`
+            })]
+        })
+    }
+
+    function transactionKindLabel(kind) {
+        let labels = {
+            deposit: `Nạp tiền`,
+            withdraw: `Rút tiền`,
+            invest: `Mua gói`,
+            bonus: `Thưởng`,
+            commission: `Hoa hồng`,
+            mission: `Nhiệm vụ`,
+            checkin: `Điểm danh`
+        };
+        return Object.prototype.hasOwnProperty.call(labels, kind) ? labels[kind] : kind || `Giao dịch`
     }
 
     if (!tok) return w.jsxs(`div`, {
@@ -15317,13 +15391,13 @@ function agAdminPage() {
                     children: `Quản trị`
                 }), w.jsx(`p`, {
                     className: `fs-small text-ink-muted mt-1`,
-                    children: `Duyệt lệnh nạp / rút và xem thành viên.`
+                    children: `Duyệt nạp / rút; mở từng thành viên để xem hoạt động tài khoản.`
                 })]
             }), w.jsx(`button`, {
                 type: `button`,
                 className: `btn-outline`,
                 onClick: () => {
-                    agAdminSet(``), setTok(``), setRows([])
+                    agAdminSet(``), setTok(``), setRows([]), setAccountActivity({}), setExpandedUser(``)
                 },
                 children: `Đăng xuất`
             })]
@@ -15374,10 +15448,23 @@ function agAdminPage() {
                     }), w.jsx(`p`, {
                         className: `fs-small text-ink-faint break-all`,
                         children: `user: ` + uidOf(e)
+                    }), tab === `deposits` && e.rejectionReason && w.jsx(`p`, {
+                        className: `fs-small text-red-600 mt-1`,
+                        children: `Lý do từ chối: ${e.rejectionReason}`
                     })]
                 }), w.jsxs(`div`, {
                     className: `flex items-center gap-2 flex-wrap`,
-                    children: [agBadge(e.status), tab === `withdrawals` && w.jsxs(w.Fragment, {
+                    children: [tab !== `users` && agBadge(e.status), tab === `users` && w.jsx(`button`, {
+                        type: `button`,
+                        className: `btn-outline !py-2 !px-3 text-xs`,
+                        disabled: !!activityLoading,
+                        onClick: () => {
+                            let userId = uidOf(e);
+                            if (expandedUser === userId) setExpandedUser(``);
+                            else setExpandedUser(userId), loadAccountActivity(userId)
+                        },
+                        children: activityLoading === uidOf(e) ? `Đang tải…` : expandedUser === uidOf(e) ? `Ẩn hoạt động` : `Xem hoạt động`
+                    }), tab === `withdrawals` && w.jsxs(w.Fragment, {
                         children: [w.jsx(`button`, {
                             type: `button`,
                             className: `btn-primary !py-2 !px-3 text-xs`,
@@ -15411,37 +15498,158 @@ function agAdminPage() {
                             }),
                             children: `Từ chối`
                         })]
-                    }), tab === `deposits` && w.jsx(`button`, {
-                        type: `button`,
-                        className: `btn-primary !py-2 !px-3 text-xs`,
-                        disabled: busy,
-                        onClick: () => run(async () => {
-                            let t = uidOf(e),
+                    }), tab === `deposits` && e.status === `pending` && w.jsxs(w.Fragment, {
+                        children: [w.jsx(`button`, {
+                            type: `button`,
+                            className: `btn-outline !py-2 !px-3 text-xs`,
+                            disabled: busy,
+                            onClick: () => {
+                                rejectingDepositId === e.id ? setRejectingDepositId(``) : (setRejectingDepositId(e.id), setDepositRejectReason(``))
+                            },
+                            children: `Từ chối`
+                        }), w.jsx(`button`, {
+                            type: `button`,
+                            className: `btn-primary !py-2 !px-3 text-xs`,
+                            disabled: busy,
+                            onClick: () => run(async () => {
+                            let latest = await agAdminFetch(`/collections/deposits/records/${e.id}`, {}, tok);
+                            if (latest.status !== `pending`) throw Error(`Lệnh nạp này đã được xử lý; không cộng tiền lần nữa.`);
+                            let amount = Number(latest.amount);
+                            if (!Number.isFinite(amount) || amount <= 0) throw Error(`Số tiền trong lệnh nạp không hợp lệ.`);
+                            let t = uidOf(latest),
                                 n = await profileOf(t);
+                            if (!n) throw Error(`Không tìm thấy hồ sơ thành viên để cộng tiền.`);
                             await agAdminFetch(`/collections/deposits/records/${e.id}`, {
                                 method: `PATCH`,
                                 body: {
                                     status: `credited`,
                                     creditedAt: new Date().toISOString()
                                 }
-                            }, tok), n && await agAdminFetch(`/collections/profiles/records/${n.id}`, {
+                            }, tok), await agAdminFetch(`/collections/profiles/records/${n.id}`, {
                                 method: `PATCH`,
                                 body: {
-                                    balance: (Number(n.balance) || 0) + (Number(e.amount) || 0)
+                                    balance: (Number(n.balance) || 0) + amount
                                 }
                             }, tok), await agAdminFetch(`/collections/transactions/records`, {
                                 method: `POST`,
                                 body: {
                                     user: t,
                                     kind: `deposit`,
-                                    amount: Number(e.amount) || 0,
-                                    note: `Nạp tiền ${e.orderCode || e.id} (admin)`
+                                    amount,
+                                    note: `Nạp tiền ${latest.orderCode || e.id} (admin)`
                                 }
                             }, tok)
                         }),
-                        children: `Cộng tiền`
+                            children: `Cộng tiền`
+                        })]
                     })]
-                })]
+                }), tab === `deposits` && rejectingDepositId === e.id && w.jsxs(`div`, {
+                        className: `basis-full border-t border-surface-line pt-3 mt-1 flex flex-col gap-2`,
+                        children: [w.jsx(`label`, {
+                            className: `label`,
+                            htmlFor: `deposit-rejection-${e.id}`,
+                            children: `Lý do từ chối (bắt buộc)`
+                        }), w.jsx(`textarea`, {
+                            id: `deposit-rejection-${e.id}`,
+                            className: `field min-h-20`,
+                            maxLength: 500,
+                            value: depositRejectReason,
+                            onChange: event => setDepositRejectReason(event.target.value),
+                            placeholder: `Nhập lý do để thành viên biết vì sao lệnh nạp bị từ chối`
+                        }), w.jsx(`p`, {
+                            className: `fs-small text-ink-faint`,
+                            children: `${depositRejectReason.length}/500 ký tự`
+                        }), w.jsxs(`div`, {
+                            className: `flex gap-2`,
+                            children: [w.jsx(`button`, {
+                                type: `button`,
+                                className: `btn-primary !py-2 !px-3 text-xs`,
+                                disabled: busy,
+                                onClick: () => run(async () => {
+                                    let reason = depositRejectReason.trim();
+                                    if (!reason) throw Error(`Vui lòng nhập lý do từ chối.`);
+                                    let latest = await agAdminFetch(`/collections/deposits/records/${e.id}`, {}, tok);
+                                    if (latest.status !== `pending`) throw Error(`Lệnh nạp này đã được xử lý.`);
+                                    await agAdminFetch(`/collections/deposits/records/${e.id}`, {
+                                        method: `PATCH`,
+                                        body: {
+                                            status: `rejected`,
+                                            rejectionReason: reason
+                                        }
+                                    }, tok), setRejectingDepositId(``), setDepositRejectReason(``)
+                                }),
+                                children: `Xác nhận từ chối`
+                            }), w.jsx(`button`, {
+                                type: `button`,
+                                className: `btn-outline !py-2 !px-3 text-xs`,
+                                disabled: busy,
+                                onClick: () => setRejectingDepositId(``),
+                                children: `Hủy`
+                            })]
+                        })]
+                    }), tab === `users` && expandedUser === uidOf(e) && w.jsx(`div`, {
+                        className: `basis-full border-t border-surface-line pt-3 mt-1`,
+                        children: activityLoading === uidOf(e) ? w.jsx(`p`, {
+                            className: `fs-small text-ink-muted`,
+                            children: `Đang tải lịch sử tài khoản…`
+                        }) : accountActivity[uidOf(e)] ? w.jsxs(`div`, {
+                            className: `grid grid-cols-1 md:grid-cols-2 gap-3`,
+                            children: [
+                                activitySection(`Gói đã mua`, accountActivity[uidOf(e)].purchases, item => w.jsxs(`div`, {
+                                    className: `rounded-lg bg-surface-soft p-2 text-sm`,
+                                    children: [w.jsxs(`p`, {
+                                        className: `font-medium`,
+                                        children: [item.planName || item.planId || `Gói không rõ`, ` · `, S(item.amount)]
+                                    }), w.jsxs(`p`, {
+                                        className: `fs-small text-ink-muted`,
+                                        children: [`${item.dailyPercent || 0}%/ngày · ${item.days || 0} ngày · `, agBadge(item.status), ` · `, C(item.created)]
+                                    })]
+                                }, item.id)),
+                                activitySection(`Lệnh nạp`, accountActivity[uidOf(e)].deposits, item => w.jsxs(`div`, {
+                                    className: `rounded-lg bg-surface-soft p-2 text-sm`,
+                                    children: [w.jsxs(`p`, {
+                                        className: `font-medium`,
+                                        children: [item.orderCode || item.transferContent || item.id, ` · `, S(item.amount), ` · `, agBadge(item.status)]
+                                    }), item.rejectionReason && w.jsx(`p`, {
+                                        className: `fs-small text-red-600`,
+                                        children: `Lý do từ chối: ${item.rejectionReason}`
+                                    }), w.jsx(`p`, {
+                                        className: `fs-small text-ink-muted`,
+                                        children: C(item.created)
+                                    })]
+                                }, item.id)),
+                                activitySection(`Lệnh rút`, accountActivity[uidOf(e)].withdrawals, item => w.jsxs(`div`, {
+                                    className: `rounded-lg bg-surface-soft p-2 text-sm`,
+                                    children: [w.jsxs(`p`, {
+                                        className: `font-medium`,
+                                        children: [S(item.amount), ` · `, agBadge(item.status)]
+                                    }), w.jsx(`p`, {
+                                        className: `fs-small text-ink-muted`,
+                                        children: [item.bankName, item.accountNumber, item.accountHolder].filter(Boolean).join(` · `) || `Không có thông tin tài khoản nhận`
+                                    }), w.jsx(`p`, {
+                                        className: `fs-small text-ink-muted`,
+                                        children: C(item.created)
+                                    })]
+                                }, item.id)),
+                                activitySection(`Lịch sử giao dịch`, accountActivity[uidOf(e)].transactions, item => w.jsxs(`div`, {
+                                    className: `rounded-lg bg-surface-soft p-2 text-sm`,
+                                    children: [w.jsxs(`p`, {
+                                        className: `font-medium`,
+                                        children: [transactionKindLabel(item.kind), ` · `, S(item.amount)]
+                                    }), w.jsx(`p`, {
+                                        className: `fs-small text-ink-muted`,
+                                        children: item.note || `—`
+                                    }), w.jsx(`p`, {
+                                        className: `fs-small text-ink-muted`,
+                                        children: C(item.created)
+                                    })]
+                                }, item.id))
+                            ]
+                        }) : w.jsx(`p`, {
+                            className: `fs-small text-ink-faint`,
+                            children: `Không có lịch sử để hiển thị.`
+                        })
+                    })]
             }, e.id))]
         })]
     })

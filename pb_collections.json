@@ -45,8 +45,8 @@
     "system": false,
     "listRule": "@request.auth.id != ''",
     "viewRule": "@request.auth.id != ''",
-    "createRule": "@request.auth.id != ''",
-    "updateRule": "@request.auth.id = user",
+    "createRule": null,
+    "updateRule": null,
     "deleteRule": null,
     "schema": [
       { "id": "pur00001", "name": "user", "type": "relation", "required": true, "options": { "collectionId": "_pb_users_auth_", "cascadeDelete": false, "minSelect": null, "maxSelect": 1, "displayFields": [] } },
@@ -68,8 +68,8 @@
     "system": false,
     "listRule": "@request.auth.id != ''",
     "viewRule": "@request.auth.id != ''",
-    "createRule": "@request.auth.id != ''",
-    "updateRule": "@request.auth.id = user",
+    "createRule": null,
+    "updateRule": null,
     "deleteRule": null,
     "schema": [
       { "id": "txn00001", "name": "user", "type": "relation", "required": true, "options": { "collectionId": "_pb_users_auth_", "cascadeDelete": false, "minSelect": null, "maxSelect": 1, "displayFields": [] } },
@@ -110,8 +110,8 @@
     "system": false,
     "listRule": "@request.auth.id != ''",
     "viewRule": "@request.auth.id != ''",
-    "createRule": "@request.auth.id != ''",
-    "updateRule": "@request.auth.id = user",
+    "createRule": null,
+    "updateRule": null,
     "deleteRule": null,
     "schema": [
       { "id": "wdr00001", "name": "user", "type": "relation", "required": true, "options": { "collectionId": "_pb_users_auth_", "cascadeDelete": false, "minSelect": null, "maxSelect": 1, "displayFields": [] } },
@@ -119,7 +119,8 @@
       { "id": "wdr00003", "name": "bankName", "type": "text", "options": { "min": null, "max": 120, "pattern": "" } },
       { "id": "wdr00004", "name": "accountNumber", "type": "text", "options": { "min": null, "max": 60, "pattern": "" } },
       { "id": "wdr00005", "name": "accountHolder", "type": "text", "options": { "min": null, "max": 120, "pattern": "" } },
-      { "id": "wdr00006", "name": "status", "type": "text", "options": { "min": null, "max": 30, "pattern": "" } }
+      { "id": "wdr00006", "name": "status", "type": "text", "options": { "min": null, "max": 30, "pattern": "" } },
+      { "id": "wdr00007", "name": "rejectionReason", "type": "text", "options": { "min": null, "max": 500, "pattern": "" } }
     ],
     "indexes": [],
     "options": {}
@@ -169,8 +170,8 @@
     "system": false,
     "listRule": "@request.auth.id != ''",
     "viewRule": "@request.auth.id != ''",
-    "createRule": "@request.auth.id != ''",
-    "updateRule": "@request.auth.id = user",
+    "createRule": null,
+    "updateRule": null,
     "deleteRule": null,
     "schema": [
       { "id": "chk00001", "name": "user", "type": "relation", "required": true, "options": { "collectionId": "_pb_users_auth_", "cascadeDelete": false, "minSelect": null, "maxSelect": 1, "displayFields": [] } },

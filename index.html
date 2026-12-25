@@ -26,13 +26,10 @@ footer{margin-top:38px;font-size:10px;letter-spacing:.24em;color:#817493}
 @media(max-width:420px){main{border-radius:22px}.brand{margin-bottom:32px}}
 </style>
 <script>
-(function(){
-  const parts = new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Ho_Chi_Minh',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date());
-  const v = Object.fromEntries(parts.map(p=>[p.type,p.value]));
-  const today = v.year+'-'+v.month+'-'+v.day;
-  const minutes = Number(v.hour)*60+Number(v.minute);
-  if(today !== '2026-12-24' || minutes < 960 || minutes >= 1200) location.replace('/app.html');
-})();
+// Công tắc bảo trì: true = hiện màn hình này, false = chuyển thẳng vào ứng dụng (/app.html).
+// Khi bảo trì xong chỉ cần đổi thành false rồi deploy lại.
+const MAINTENANCE = true;
+if (!MAINTENANCE) location.replace('/app.html');
 </script>
 </head>
 <body>
@@ -47,8 +44,8 @@ footer{margin-top:38px;font-size:10px;letter-spacing:.24em;color:#817493}
   <div class="eyebrow">SYSTEM NOTICE</div>
   <h1>BẢO TRÌ</h1>
   <p>Hệ thống đang được bảo trì để nâng cấp và mang đến trải nghiệm tốt hơn cho bạn.</p>
-  <div class="time"><small>THỜI GIAN BẢO TRÌ</small><strong>16:00 — 20:00</strong></div>
-  <p class="note">Rất mong bạn thông cảm và quay lại sau thời gian trên!</p>
+  <div class="time"><small>TÌNH TRẠNG</small><strong>ĐANG NÂNG CẤP</strong></div>
+  <p class="note">Rất mong bạn thông cảm và quay lại sau ít phút nữa!</p>
   <footer>— ĐỘI NGŨ HUP —</footer>
 </main>
 </body>

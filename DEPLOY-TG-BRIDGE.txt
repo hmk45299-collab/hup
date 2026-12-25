@@ -1,0 +1,49 @@
+AEGIS - CHAY CAU NOI TELEGRAM -> BANK WEBHOOK NGAY TRONG APP FLY
+================================================================
+
+Khong can VPS. PocketBase va tg_bridge.py chay chung 1 container.
+Cac file da sua trong repo:
+  - Dockerfile          (them python3 + telethon, copy tg_bridge.py, entrypoint.sh)
+  - entrypoint.sh       (chay pocketbase + tu khoi dong lai tg_bridge neu thoat)
+  - fly.toml            (tat auto-stop, min_machines_running=1, RAM 512mb,
+                         TG_SESSION_FILE=/pb/pb_data/aegis_tg.session)
+  - tg_bridge.py        (them che do --login de dang nhap 1 lan)
+
+--- 1) Day code len GitHub ------------------------------------------------
+Copy 4 file tren vao repo, commit, push len main -> GitHub Actions deploy.
+
+--- 2) Set secrets tren Fly ------------------------------------------------
+  fly secrets set -a hup \
+    TG_API_ID=1234567 \
+    TG_API_HASH=xxxxxxxxxxxxxxxxxxxxxxxx \
+    BANK_WEBHOOK_TOKEN=<token webhook, cung gia tri voi secret dang co> \
+    TG_PHONE=+84xxxxxxxxx
+
+Tuy chon (nen dat de chi nghe dung bot ngan hang, khong quet tin nhan khac):
+  fly secrets set -a hup TG_SOURCES=@ten_bot_ngan_hang
+
+--- 3) Dang nhap Telegram 1 lan -------------------------------------------
+  fly ssh console -a hup -C "python3 /pb/tg_bridge.py --login"
+
+Nhap ma dang nhap Telegram (code Telegram gui ve app / SMS).
+Session duoc luu vao volume /pb/pb_data/aegis_tg.session -> deploy lai van con,
+khong phai dang nhap lai. Sau khi login xong, bridge tu chay (cho toi da 60s).
+
+Neu khong dung ssh console: co the tao StringSession tren may tinh ca nhan
+(pip install telethon; TelegramClient(StringSession(), id, hash).start().session.save())
+roi set:  fly secrets set -a hup TG_SESSION=<chuoi session>
+
+--- 4) Kiem tra -----------------------------------------------------------
+  fly logs -a hup
+
+Doc log thay:
+  [entrypoint] ...           -> pocketbase da chay
+  [tg_bridge] dang chay, tai khoan: ... -> bridge da ket noi
+  [tg_bridge] dang nghe tin nhan...
+  [tg_bridge] -> 200 ok (da cong tien) / nomatch / duplicate / underpaid
+
+--- Luu y ---------------------------------------------------------------
+* fly.toml da dat auto_stop_machines='off' + min_machines_running=1
+  (bat buoc, vi may bi tat la bridge mat ket noi).
+* RAM tang 256mb -> 512mb cho python chay cung.
+* Muon xem truoc payload ma khong gui that: set secret DRY_RUN=1.

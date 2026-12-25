@@ -37,6 +37,7 @@ import os
 import re
 import sys
 import urllib.error
+import urllib.parse
 import urllib.request
 
 try:
@@ -122,13 +123,21 @@ def parse_notice(text):
 
 # --- Gui webhook ------------------------------------------------------------
 
+def webhook_url():
+    # Webhook đọc token từ query ?token=... (và cả header X-Api-Key).
+    if "token=" in WEBHOOK_URL:
+        return WEBHOOK_URL
+    sep = "&" if "?" in WEBHOOK_URL else "?"
+    return WEBHOOK_URL + sep + "token=" + urllib.parse.quote(TOKEN, safe="")
+
+
 def post_webhook(payload, tries=3):
     body = json.dumps(payload).encode("utf-8")
     last_err = None
     for i in range(tries):
         try:
             req = urllib.request.Request(
-                WEBHOOK_URL,
+                webhook_url(),
                 data=body,
                 method="POST",
                 headers={

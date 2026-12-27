@@ -71,58 +71,7 @@ export default function Home({ navigate }) {
               Nạp tiền tự động
             </a>
           </div>
-          <p className="hero-note">
-            Vốn tối thiểu 50.000₫ · Kỳ hạn 15 – 45 ngày · Hoa hồng F1 15.000₫
-          </p>
         </div>
-
-        <aside className="hero-card" aria-label="Bản xem trước tài khoản đầu tư">
-          <div className="hero-card-head">
-            <span className="hero-card-title">Tài khoản đầu tư</span>
-            <span className="badge badge-green">Đang hoạt động</span>
-          </div>
-
-          <div className="hero-balance">
-            <span>Tổng giá trị hiện tại</span>
-            <b>11.540.000₫</b>
-            <i>+9.040.000₫ lãi tích lũy kỳ này</i>
-          </div>
-
-          <div className="hero-holdings">
-            <div className="holding-row">
-              <div className="holding-head">
-                <span>Gói Chiến Lược</span>
-                <b>2.000.000₫</b>
-              </div>
-              <div className="holding-bar">
-                <span style={{ width: "74%" }} />
-              </div>
-              <div className="holding-meta">
-                <span>18,5% / ngày</span>
-                <span>22 / 30 ngày</span>
-              </div>
-            </div>
-
-            <div className="holding-row">
-              <div className="holding-head">
-                <span>Gói Chuyên Nghiệp</span>
-                <b>500.000₫</b>
-              </div>
-              <div className="holding-bar">
-                <span style={{ width: "40%" }} />
-              </div>
-              <div className="holding-meta">
-                <span>18% / ngày</span>
-                <span>10 / 25 ngày</span>
-              </div>
-            </div>
-          </div>
-
-          <div className="hero-card-foot">
-            <span>Lãi hôm nay</span>
-            <b>+460.000₫</b>
-          </div>
-        </aside>
       </section>
 
       <section className="stat-band" aria-label="Thông số nền tảng">

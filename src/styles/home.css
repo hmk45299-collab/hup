@@ -8,19 +8,28 @@
 
 .hero {
   display: grid;
-  grid-template-columns: 1.08fr 0.92fr;
-  gap: 56px;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+  padding: 88px 0 60px;
+  justify-items: center;
+  text-align: center;
+}
+
+.hero-copy {
+  max-width: 900px;
+  display: flex;
+  flex-direction: column;
   align-items: center;
-  padding: 72px 0 56px;
 }
 
 .hero-copy h1 {
-  font-size: clamp(2.1rem, 4.4vw, 3.3rem);
+  font-size: clamp(2.2rem, 4.8vw, 3.55rem);
   font-weight: 600;
-  line-height: 1.1;
-  letter-spacing: -0.035em;
-  margin: 18px 0 20px;
-  max-width: 15.5em;
+  line-height: 1.08;
+  letter-spacing: -0.038em;
+  margin: 18px auto 20px;
+  max-width: 19em;
+  text-wrap: balance;
 }
 
 .hero-copy h1 em {
@@ -30,150 +39,18 @@
 
 .hero-sub {
   color: var(--muted);
-  font-size: 1rem;
+  font-size: 1.03rem;
   line-height: 1.75;
-  max-width: 540px;
+  max-width: 620px;
+  margin: 0 auto;
 }
 
 .hero-cta {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   gap: 10px;
-  margin-top: 28px;
-}
-
-.hero-note {
-  margin-top: 22px;
-  font-size: 0.8rem;
-  color: var(--faint);
-  letter-spacing: 0.01em;
-}
-
-/* ---------- Hero preview card ---------- */
-
-.hero-card {
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: 20px;
-  box-shadow: var(--shadow-md);
-  padding: 22px;
-}
-
-.hero-card-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding-bottom: 16px;
-  border-bottom: 1px solid var(--line);
-}
-
-.hero-card-title {
-  font-size: 0.78rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--muted);
-}
-
-.hero-balance {
-  padding: 20px 0 18px;
-}
-
-.hero-balance span {
-  display: block;
-  font-size: 0.78rem;
-  color: var(--muted);
-}
-
-.hero-balance b {
-  display: block;
-  font-family: var(--display);
-  font-size: clamp(1.7rem, 3vw, 2.1rem);
-  font-weight: 700;
-  letter-spacing: -0.03em;
-  margin: 6px 0 6px;
-  font-variant-numeric: tabular-nums;
-}
-
-.hero-balance i {
-  font-style: normal;
-  font-size: 0.8rem;
-  color: var(--accent);
-  font-weight: 600;
-}
-
-.hero-holdings {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  padding: 18px 0;
-  border-top: 1px solid var(--line);
-}
-
-.holding-row {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.holding-head {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 12px;
-  font-size: 0.88rem;
-}
-
-.holding-head span {
-  color: var(--ink-2);
-  font-weight: 500;
-}
-
-.holding-head b {
-  font-family: var(--mono);
-  font-size: 0.86rem;
-  font-weight: 600;
-}
-
-.holding-bar {
-  height: 6px;
-  border-radius: 999px;
-  background: #eef0ec;
-  overflow: hidden;
-}
-
-.holding-bar span {
-  display: block;
-  height: 100%;
-  border-radius: inherit;
-  background: var(--accent);
-}
-
-.holding-meta {
-  display: flex;
-  justify-content: space-between;
-  font-size: 0.74rem;
-  color: var(--faint);
-  font-variant-numeric: tabular-nums;
-}
-
-.hero-card-foot {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding-top: 16px;
-  border-top: 1px solid var(--line);
-  font-size: 0.84rem;
-  color: var(--muted);
-}
-
-.hero-card-foot b {
-  font-family: var(--mono);
-  font-size: 0.92rem;
-  color: var(--accent);
-  font-weight: 700;
+  margin-top: 30px;
 }
 
 /* ---------- Stat band ---------- */
